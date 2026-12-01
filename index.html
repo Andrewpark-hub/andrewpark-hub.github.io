@@ -25,6 +25,25 @@
       if (localStorage.getItem("lang") === "en") document.documentElement.classList.add("en");
     } catch (e) {}
   </script>
+  <!-- 검색엔진용 정보: 이 사이트 주인과 과방(gwabang.kr)을 서로 연결한다. gwabang.kr 쪽에도 founder 로 이 주소를 적어 둠 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "박정언",
+    "alternateName": "Jungun Park",
+    "url": "https://jungunpark.com",
+    "sameAs": [
+      "https://github.com/Andrewpark-hub",
+      "https://www.linkedin.com/in/%EC%A0%95%EC%96%B8-%EB%B0%95-975ab1323/"
+    ],
+    "founder": {
+      "@type": "Organization",
+      "name": "과방",
+      "url": "https://gwabang.kr"
+    }
+  }
+  </script>
 </head>
 <body>
   <div class="bg-grid"></div>
