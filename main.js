@@ -50,7 +50,7 @@ const I18N = {
     sec5_title: "링크드인 학습 기록",
     notes_all: "전체 27편 보기",
     footer_title: "이야기 나눠요",
-    footer_desc: "블록체인, 토큰증권, 스테이블코인, 스마트 컨트랙트 이야기라면 언제든 환영합니다. 링크드인 메시지로 편하게 연락 주세요."
+    footer_desc: "블록체인, 토큰증권, 스테이블코인, 금융IT 이야기라면 언제든 환영합니다. 링크드인 메시지로 편하게 연락 주세요."
   },
   en: {
     nav_spotlight: "Highlights",
@@ -99,7 +99,7 @@ const I18N = {
     sec5_title: "Study Notes on LinkedIn",
     notes_all: "View all 27 posts",
     footer_title: "Let's talk",
-    footer_desc: "Always open to discussing blockchain, tokenized securities, stablecoins, and smart contracts. Reach out anytime via LinkedIn DM."
+    footer_desc: "Always open to discussing blockchain, tokenized securities, stablecoins, and financial IT. Reach out anytime via LinkedIn DM."
   }
 };
 
