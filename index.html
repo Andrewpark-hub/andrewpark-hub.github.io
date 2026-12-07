@@ -17,15 +17,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
 
-  <!-- 새로고침할 때 화면이 깜빡이지 않게 테마와 언어를 먼저 정한다 -->
+  <!-- 새로고침 시 테마 깜빡임 방지 -->
   <script>
     try {
       var savedTheme = localStorage.getItem("theme");
-      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-      if (localStorage.getItem("lang") === "en") document.documentElement.classList.add("en");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+      if (localStorage.getItem("lang") === "en") {
+        document.documentElement.lang = "en";
+      }
     } catch (e) {}
   </script>
-  <!-- 검색엔진용 정보: 이 사이트 주인과 과방(gwabang.kr)을 서로 연결한다. gwabang.kr 쪽에도 founder 로 이 주소를 적어 둠 -->
+
+  <!-- 검색엔진용 구조화 데이터: jungunpark.com ↔ gwabang.kr 연결 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,369 +52,433 @@
   </script>
 </head>
 <body>
-  <div class="bg-grid"></div>
 
-  <!-- ===== 상단 메뉴 ===== -->
+  <!-- Top Navigation -->
   <header class="nav">
-    <a class="logo" href="#top">jungun<span>.park</span></a>
-    <nav class="nav-links">
-      <a href="#projects"><span class="ko">프로젝트</span><span class="en">Projects</span></a>
-      <a href="#journey"><span class="ko">경험</span><span class="en">Journey</span></a>
-      <a href="#writing"><span class="ko">기록</span><span class="en">Writing</span></a>
-    </nav>
-    <div class="nav-tools">
-      <button class="tool-btn" id="langBtn" type="button" aria-label="언어 바꾸기">
-        <span class="ko">EN</span><span class="en">KO</span>
-      </button>
-      <button class="tool-btn" id="themeBtn" type="button" aria-label="테마 바꾸기">◐</button>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dots" aria-hidden="true">
+          <span style="background:#4285F4;"></span>
+          <span style="background:#EA4335;"></span>
+          <span style="background:#FBBC04;"></span>
+          <span style="background:#34A853;"></span>
+        </span>
+        <span class="mono">jungun.park</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#spotlight" data-i18n="nav_spotlight">주요 성과</a>
+        <a href="#methodology" data-i18n="nav_method">검증 방식</a>
+        <a href="#projects" data-i18n="nav_repos">저장소</a>
+        <a href="#journey" data-i18n="nav_journey">경험·기획서</a>
+        <a href="#writing" data-i18n="nav_notes">기록</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button id="langToggle" class="icon-btn mono" type="button" aria-label="Toggle language">EN</button>
+        <button id="themeToggle" class="icon-btn icon-btn-sq" type="button" aria-label="Toggle dark mode">
+          <svg id="iconSun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="https://www.linkedin.com/in/%EC%A0%95%EC%96%B8-%EB%B0%95-975ab1323/" target="_blank" rel="noopener" class="pill-btn pill-btn-primary-sm nav-contact-btn">
+          <span data-i18n="nav_contact">연락하기</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="container">
 
-    <!-- ===== 첫 화면 ===== -->
+    <!-- HERO -->
     <section class="hero">
-      <div class="glow"></div>
-      <div class="hero-text reveal">
-        <p class="status"><span class="dot"></span>
-          <span class="ko">2026.11 ~ 12 iM뱅크 AI 트렌드세터 참여</span>
-          <span class="en">Nov to Dec 2026, iM Bank AI Trendsetter program</span>
-        </p>
-        <p class="mono tagline">// smart contract · blockchain · stablecoin</p>
-        <h1>
-          <span class="ko">안녕하세요,<br><span class="grad">박정언</span>입니다.</span>
-          <span class="en">Hi, I'm<br><span class="grad">Jungun Park</span>.</span>
-        </h1>
-        <p class="lead ko">
-          순천향대 컴퓨터소프트웨어공학과 3학년이고, 핀테크랩 학부연구생으로 스테이블코인 동결 절차에 대한 논문을 써서 학술대회 구두 발표 논문으로 채택됐습니다.
-          기사나 기획서에서 금융 규칙 하나를 골라 스마트 컨트랙트로 옮기고, 처음 만든 버전이 깨지는 경우를 테스트로 남기면서 공부합니다.
-        </p>
-        <p class="lead en">
-          I'm a third-year Computer Software Engineering student at Soonchunhyang University and an undergraduate researcher at the Fintech Lab. I wrote a paper on stablecoin freeze procedures, and it was accepted for an oral presentation at a conference.
-          I pick one financial rule from a news article or a plan, write it as a smart contract, and keep the cases where my first version breaks as tests.
-        </p>
-        <div class="hero-btns">
-          <a class="btn primary" href="https://github.com/Andrewpark-hub" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn" href="https://www.linkedin.com/in/%EC%A0%95%EC%96%B8-%EB%B0%95-975ab1323/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        </div>
-      </div>
-
-      <div class="photo-wrap reveal">
-        <div class="photo-ring"></div>
-        <img class="photo" src="assets/profile.jpg" alt="박정언 사진" width="558" height="720">
-        <div class="photo-tag mono">Fintech Lab<br><span>@&nbsp;Soonchunhyang Univ.</span></div>
-      </div>
-    </section>
-
-    <!-- ===== 숫자 ===== -->
-    <section class="stats reveal">
-      <div class="stat">
-        <strong>10</strong>
-        <span class="ko">공개 저장소</span><span class="en">public repos</span>
-      </div>
-      <div class="stat">
-        <strong>143</strong>
-        <span class="ko">테스트, 전부 통과</span><span class="en">tests, all passing</span>
-      </div>
-      <div class="stat">
-        <strong>27</strong>
-        <span class="ko">링크드인 학습 기록</span><span class="en">LinkedIn study posts</span>
-      </div>
-    </section>
-
-    <!-- ===== 기술 띠 ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track mono">
-        <span>Java</span><span>Kotlin</span><span>Spring Boot</span><span>web3j</span><span>Solidity</span><span>Foundry</span><span>EIP-712</span><span>Circom</span><span>snarkjs</span><span>Slither</span><span>ethers.js</span><span>Python</span><span>Hyperledger Indy</span><span>Docker</span>
-        <span>Java</span><span>Kotlin</span><span>Spring Boot</span><span>web3j</span><span>Solidity</span><span>Foundry</span><span>EIP-712</span><span>Circom</span><span>snarkjs</span><span>Slither</span><span>ethers.js</span><span>Python</span><span>Hyperledger Indy</span><span>Docker</span>
-      </div>
-    </div>
-
-    <!-- ===== 공부하는 방식 ===== -->
-    <section class="section reveal">
-      <p class="eyebrow mono">01 / how i study</p>
-      <h2><span class="ko">저장소마다 같은 순서로 만듭니다</span><span class="en">Every repo follows the same four steps</span></h2>
-      <ol class="steps">
-        <li>
-          <span class="step-no mono">STEP 1</span>
-          <b class="ko">규칙 고르기</b><b class="en">Pick a rule</b>
-          <p class="ko">기사, 교재, 기획서에서 지켜야 할 문장 하나를 고릅니다.</p>
-          <p class="en">One sentence from an article, textbook, or plan that must hold.</p>
-        </li>
-        <li>
-          <span class="step-no mono">STEP 2</span>
-          <b class="ko">그대로 옮기기</b><b class="en">Write it as is</b>
-          <p class="ko">제일 먼저 떠오른 방식으로 컨트랙트를 씁니다.</p>
-          <p class="en">I write the contract the first way that comes to mind.</p>
-        </li>
-        <li>
-          <span class="step-no mono">STEP 3</span>
-          <b class="ko">깨뜨려 보기</b><b class="en">Break it</b>
-          <p class="ko">규칙이 깨지는 경우를 <code>test_Exploit_</code>로 남깁니다.</p>
-          <p class="en">Cases where the rule breaks become <code>test_Exploit_</code>.</p>
-        </li>
-        <li>
-          <span class="step-no mono">STEP 4</span>
-          <b class="ko">고치고 한계 적기</b><b class="en">Fix and note limits</b>
-          <p class="ko">고친 버전을 만들고, 아직 못 막은 건 <code>test_Limit_</code>로 남깁니다.</p>
-          <p class="en">A fixed version, plus <code>test_Limit_</code> for what it still can't stop.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ===== 프로젝트 ===== -->
-    <section class="section" id="projects">
-      <div class="section-head reveal">
+      <div class="hero-grid">
         <div>
-          <p class="eyebrow mono">02 / projects</p>
-          <h2><span class="ko">프로젝트</span><span class="en">Projects</span></h2>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="hero_status">2026.11 – 12 · iM뱅크 AI 트렌드세터 참여 중</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero_headline">
+            금융 규칙을 컨트랙트로 옮기고,<br>
+            깨지는 지점을 테스트로 남깁니다.
+          </h1>
+
+          <p class="hero-bio" data-i18n="hero_bio">
+            순천향대학교 컴퓨터소프트웨어공학과 3학년이자 핀테크랩 학부연구생 <strong>박정언</strong>입니다.
+            스테이블코인 동결 절차의 보안성과 비용을 비교한 논문으로 2026 한국디지털산업학회 구두 발표(1저자)에 채택됐으며,
+            실제 금융 규제를 Solidity·ZK 회로·백오피스로 구현하고 취약점을 검증합니다.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="pill-btn pill-btn-primary">
+              <span data-i18n="cta_repos">저장소 10개 보기</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </a>
+            <a href="https://github.com/Andrewpark-hub" target="_blank" rel="noopener" class="pill-btn pill-btn-outline">
+              <span>GitHub</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <a href="#methodology" class="pill-btn pill-btn-text" data-i18n="cta_method">4단계 검증 방식</a>
+          </div>
         </div>
-        <div class="filters" role="tablist">
-          <button class="filter on" data-filter="all" type="button"><span class="ko">전체</span><span class="en">All</span></button>
-          <button class="filter" data-filter="own" type="button"><span class="ko">직접 주제</span><span class="en">My topics</span></button>
-          <button class="filter" data-filter="meetup" type="button"><span class="ko">밋업데이 실습</span><span class="en">Meetup labs</span></button>
+
+        <!-- Google Research Style Profile Telemetry Card -->
+        <aside class="card profile-card" aria-label="Profile overview">
+          <div class="profile-head">
+            <div class="profile-ident">
+              <div class="avatar-wrap">
+                <img src="assets/profile.jpg" alt="박정언 Jungun Park"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="avatar-fallback">JP</span>
+              </div>
+              <div>
+                <div class="profile-name">박정언 · Jungun Park</div>
+                <div class="profile-affil">Fintech Lab @ Soonchunhyang Univ.</div>
+              </div>
+            </div>
+            <span class="badge badge-green mono">143/143 PASS</span>
+          </div>
+
+          <dl class="meta-list">
+            <div class="meta-row">
+              <dt data-i18n="meta_focus_k">연구·개발 분야</dt>
+              <dd>Smart Contract · ZK · Stablecoin · STO</dd>
+            </div>
+            <div class="meta-row">
+              <dt data-i18n="meta_paper_k">최근 논문</dt>
+              <dd data-i18n="meta_paper_v">KSDI 2026 추계학술대회 (1저자·구두)</dd>
+            </div>
+            <div class="meta-row">
+              <dt data-i18n="meta_ship_k">운영 서비스</dt>
+              <dd><a href="https://gwabang.kr/" target="_blank" rel="noopener" class="meta-link">과방 Gwabang (Web · iOS) ↗</a></dd>
+            </div>
+            <div class="meta-row">
+              <dt data-i18n="meta_stack_k">주력 스택</dt>
+              <dd class="mono" style="font-size:12px; color:var(--text-2); font-weight:400;">Java · Solidity · Spring · Foundry</dd>
+            </div>
+          </dl>
+
+          <div class="stats-strip">
+            <div class="stat-item">
+              <div class="stat-val">10</div>
+              <div class="stat-label" data-i18n="stat_repos">공개 저장소</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val green">143</div>
+              <div class="stat-label" data-i18n="stat_tests">통과 테스트</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">27</div>
+              <div class="stat-label" data-i18n="stat_notes">학습 기록</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 · SELECTED HIGHLIGHTS -->
+    <section id="spotlight" class="section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">01 · Selected Highlights</div>
+          <h2 class="section-title" data-i18n="sec1_title">대표 연구와 프로덕트</h2>
+        </div>
+        <p class="section-sub" data-i18n="sec1_sub">
+          1저자 학술대회 논문, 9단계 스테이블코인 랩, 직접 출시·운영 중인 서비스까지 핵심 성과를 모았습니다.
+        </p>
+      </div>
+
+      <div class="spotlight-grid">
+        <article class="card card-interactive spotlight-main">
+          <div>
+            <div class="card-top-row">
+              <span class="badge badge-blue mono">RESEARCH PAPER · 1ST AUTHOR</span>
+              <span class="mono" style="font-size:12px; color:var(--text-3);">KSDI 2026 Fall · Oral</span>
+            </div>
+            <h3 class="card-title-lg" data-i18n="spot1_title">
+              커밋-리빌과 영지식 증명을 이용한 스테이블코인 동결 절차의 보안성 및 비용 비교
+            </h3>
+            <p class="card-desc" data-i18n="spot1_desc">
+              발행사가 불법 자산을 동결할 때 발생하는 선행매매와 프라이버시 노출 문제를 해결하기 위해
+              커밋-리빌과 Groth16 영지식 증명을 컨트랙트와 회로로 구현해 비교했습니다. 초기 회로에서 증명을 복사해 타 주소를 동결할 수 있는 취약점을 발견하고 테스트로 고정했습니다.
+            </p>
+
+            <div class="tradeoff-box">
+              <div class="tradeoff-head">
+                <span style="font-weight:500;" data-i18n="spot1_chart_title">동결 절차 아키텍처 트레이드오프 요약</span>
+                <span class="mono" style="font-size:11px; color:var(--text-3);">Circom · snarkjs · Solidity</span>
+              </div>
+              <div class="tradeoff-bars">
+                <div class="bar-card">
+                  <div class="bar-meta">
+                    <span style="color:var(--text-2);">Commit-Reveal</span>
+                    <span class="mono" style="color:var(--amber);">2-tx · Low Gas</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:38%; background:var(--amber);"></div></div>
+                </div>
+                <div class="bar-card">
+                  <div class="bar-meta">
+                    <span style="color:var(--text-2);">Groth16 ZK Proof</span>
+                    <span class="mono" style="color:var(--blue-text);">1-tx · Privacy+</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:82%; background:var(--blue);"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="badge badge-green mono">✓ 15 tests passing</span>
+              <span class="badge badge-outline mono">stablecoin-freeze-zk-lab</span>
+            </div>
+            <a href="https://github.com/Andrewpark-hub/stablecoin-freeze-zk-lab" target="_blank" rel="noopener" class="link-arrow">
+              GitHub ↗
+            </a>
+          </div>
+        </article>
+
+        <div class="spotlight-side">
+          <article class="card card-interactive spotlight-sub">
+            <div>
+              <div class="card-top-row">
+                <span class="badge badge-green mono">ACTIVE LAB · 2026.11 ~</span>
+                <span class="mono" style="font-size:12px; color:var(--green);">✓ 30 tests</span>
+              </div>
+              <h3 class="card-title-md">KRW Stablecoin Lab (KRWS)</h3>
+              <p class="card-desc" data-i18n="spot2_desc">
+                발행사 관점에서 원화 스테이블코인을 9단계로 나눠 매주 1단계씩 구현 중입니다. 발행 시점 KYC만 체크할 때 발생하는 미인증 주소 우회 전송을 발견해 모든 이동 양측 검증으로 수정했습니다.
+              </p>
+            </div>
+            <div>
+              <div class="bar-meta" style="font-size:12px; margin-bottom:6px;">
+                <span style="color:var(--text-3);" data-i18n="spot2_prog">진행률 · Stage 3 KYC 완료</span>
+                <span class="mono">3 / 9</span>
+              </div>
+              <div class="bar-track" style="margin-bottom:14px;">
+                <div class="bar-fill" style="width:33.3%; background:var(--green);"></div>
+              </div>
+              <div class="card-top-row">
+                <span class="mono" style="font-size:11px; color:var(--text-3);">Solidity · Foundry · OpenZeppelin</span>
+                <a href="https://github.com/Andrewpark-hub/krw-stablecoin-lab" target="_blank" rel="noopener" class="link-arrow">Repo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-interactive spotlight-sub">
+            <div>
+              <div class="card-top-row">
+                <span class="badge badge-amber mono">SHIPPED PRODUCT</span>
+                <span class="mono" style="font-size:12px; color:var(--text-3);">2026.11 ~ Now</span>
+              </div>
+              <h3 class="card-title-md" data-i18n="spot3_title">과방 (Gwabang) — 전국 대학생 커뮤니티</h3>
+              <p class="card-desc" data-i18n="spot3_desc">
+                재학생 인증을 통과한 학생만 글을 쓸 수 있는 커뮤니티를 1인으로 기획·개발·마케팅하여 웹과 iOS 앱스토어에 동시 출시·운영하고 있습니다.
+              </p>
+            </div>
+            <div class="card-footer" style="justify-content:flex-start; gap:18px;">
+              <a href="https://gwabang.kr/" target="_blank" rel="noopener" class="link-arrow">gwabang.kr ↗</a>
+              <a href="https://apps.apple.com/kr/app/id6836349405" target="_blank" rel="noopener" class="link-arrow">App Store ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · INTERACTIVE METHODOLOGY -->
+    <section id="methodology" class="section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">02 · Engineering Protocol</div>
+          <h2 class="section-title" data-i18n="sec2_title">저장소마다 같은 4단계로 검증합니다</h2>
+        </div>
+        <div class="chip-row" id="caseSwitcher">
+          <button type="button" data-case="krws" class="chip active">KRWS Stablecoin</button>
+          <button type="button" data-case="escrow" class="chip">K-Gold Escrow</button>
+          <button type="button" data-case="sec" class="chip">SEC TSV Stock</button>
         </div>
       </div>
 
-      <div class="bento">
-        <a class="card wide reveal" data-cat="own" href="https://github.com/Andrewpark-hub/krw-stablecoin-lab" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">💱</span><span class="date mono">2026.11 ~</span></div>
-          <h3>KRW Stablecoin Lab (KRWS)</h3>
-          <p class="ko">원화 스테이블코인을 발행사 입장에서 9단계로 나눠 한 주에 한 단계씩 만들고 있습니다. 지금은 3단계 KYC까지 했습니다. 처음엔 발행할 때만 KYC를 확인해서 받은 사람이 확인 안 된 주소로 그냥 보낼 수 있었고, 그래서 모든 이동에서 양쪽을 확인하게 바꿨습니다.</p>
-          <p class="en">A won stablecoin built from the issuer's side in 9 stages, one stage a week. Stage 3, KYC, is done. My first version checked KYC only when minting, so a verified holder could pass tokens to anyone. Now every move checks both sides.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Solidity</span><span>Foundry</span><span>OpenZeppelin</span></div>
-            <span class="pass mono">✓ 30 tests</span>
-          </div>
-        </a>
+      <div class="card protocol-card">
+        <div class="step-tabs" id="stepTabs">
+          <button type="button" data-step="0" class="step-tab active">
+            <div class="step-tab-num" style="color:var(--blue-text);">STEP 01</div>
+            <div class="step-tab-title" data-i18n="step1_t">규칙 고르기</div>
+            <div class="step-tab-sub" data-i18n="step1_s">기사·기획서에서 1문장 추출</div>
+          </button>
+          <button type="button" data-step="1" class="step-tab">
+            <div class="step-tab-num" style="color:var(--text-3);">STEP 02</div>
+            <div class="step-tab-title" data-i18n="step2_t">그대로 옮기기</div>
+            <div class="step-tab-sub" data-i18n="step2_s">초기 컨트랙트 구현</div>
+          </button>
+          <button type="button" data-step="2" class="step-tab">
+            <div class="step-tab-num" style="color:var(--red);">STEP 03</div>
+            <div class="step-tab-title" data-i18n="step3_t">깨뜨려 보기</div>
+            <div class="step-tab-sub mono">test_Exploit_*</div>
+          </button>
+          <button type="button" data-step="3" class="step-tab">
+            <div class="step-tab-num" style="color:var(--green);">STEP 04</div>
+            <div class="step-tab-title" data-i18n="step4_t">고치고 한계 적기</div>
+            <div class="step-tab-sub mono">test_Limit_*</div>
+          </button>
+        </div>
 
-        <a class="card wide reveal" data-cat="own" href="https://github.com/Andrewpark-hub/tokenized-stock-backoffice-lab" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">🏦</span><span class="date mono">2026.11</span></div>
-          <h3>Tokenized Stock Backoffice</h3>
-          <p class="ko">Spring Boot 서버가 web3j로 제 토큰증권 컨트랙트를 호출하는 발행사 백오피스입니다. 투자자 명부는 DB에, 잔고는 체인에 두고 배당 기준일의 지급 명세를 만듭니다. 처음으로 만든 Java 저장소입니다.</p>
-          <p class="en">An issuer back office where a Spring Boot server calls my tokenized stock contract through web3j. Investor records stay in a DB, balances on chain, and it builds payout lists for the dividend record date. My first Java repo.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Java</span><span>Spring Boot</span><span>web3j</span><span>Anvil</span></div>
-            <span class="pass mono">✓ 8 tests</span>
+        <div class="protocol-body">
+          <div class="protocol-info">
+            <div>
+              <span id="stepBadge" class="badge mono"></span>
+              <h3 id="stepTitle" class="card-title-md"></h3>
+              <p id="stepBody" class="card-desc"></p>
+            </div>
+            <div class="step-nav">
+              <span id="stepRepoLabel" class="mono" style="color:var(--text-3);"></span>
+              <div class="step-nav-btns">
+                <button id="prevStep" type="button" class="step-btn">← Prev</button>
+                <button id="nextStep" type="button" class="step-btn step-btn-next">Next →</button>
+              </div>
+            </div>
           </div>
-        </a>
 
-        <a class="card wide reveal" data-cat="own" href="https://github.com/Andrewpark-hub/kgold-trade-escrow-lab" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">🚢</span><span class="date mono">2026.10</span></div>
-          <h3>K-Gold Trade Escrow Lab</h3>
-          <p class="ko">수입사 결재선 3명 중 2명이 서명하면 수출사에게 정산되는 무역 에스크로입니다. 서명이 모인 뒤에 선적 서류를 바꿔도 정산되는 문제를 찾아서, 서명 내용에 서류 해시를 넣었습니다.</p>
-          <p class="en">A trade escrow that pays the exporter once 2 of 3 importer approvers sign. My first version still paid out after the shipping document was swapped, so I added the document hash to what gets signed.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Solidity</span><span>Foundry</span><span>EIP-712</span></div>
-            <span class="pass mono">✓ 20 tests</span>
+          <div class="protocol-code">
+            <div class="code-head">
+              <span id="codeFilename" class="mono" style="font-size:12px; color:var(--text-3);"></span>
+              <span id="codeStatus" class="badge mono"></span>
+            </div>
+            <pre id="codeBlock"></pre>
           </div>
-        </a>
-
-        <a class="card wide reveal" data-cat="own" href="https://github.com/Andrewpark-hub/kgold-reserve-breaker-lab" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">🪙</span><span class="date mono">2026.10</span></div>
-          <h3>K-Gold Reserve Breaker Lab</h3>
-          <p class="ko">공모전에서 설계한 금 담보 토큰의 발행 한도, 보유고 증명, 회로차단기를 구현했습니다. 보유고 증명이 24시간 넘게 갱신되지 않으면 발행이 자동으로 멈춥니다.</p>
-          <p class="en">Mint cap, proof of reserve, and a circuit breaker for the gold-backed token I designed for a contest. Minting stops on its own if the reserve proof is older than 24 hours.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Solidity</span><span>Foundry</span></div>
-            <span class="pass mono">✓ 25 tests</span>
-          </div>
-        </a>
-
-        <a class="card wide reveal" data-cat="own" href="https://github.com/Andrewpark-hub/stablecoin-freeze-zk-lab" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">🧊</span><span class="date mono">2026.10</span></div>
-          <h3>Stablecoin Freeze ZK Lab</h3>
-          <p class="ko">논문 주제인 스테이블코인 동결 절차에 커밋-리빌과 Groth16 증명을 붙여 봤습니다. 처음 만든 회로는 증명을 복사해서 다른 주소를 동결할 수 있었습니다.</p>
-          <p class="en">I added commit-reveal and a Groth16 proof to a stablecoin freeze process, the topic of my paper. My first circuit let anyone copy the proof and freeze a different address.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Circom</span><span>snarkjs</span><span>Solidity</span></div>
-            <span class="pass mono">✓ 15 tests</span>
-          </div>
-        </a>
-
-        <a class="card wide reveal" data-cat="own" href="https://github.com/Andrewpark-hub/sec-tsv-tokenized-stock-lab" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">📈</span><span class="date mono">2026.09</span></div>
-          <h3>SEC TSV Tokenized Stock Lab</h3>
-          <p class="ko">기사에 나온 SEC 토큰화 주식 면제 조건 4개를 문장 그대로 옮긴 버전과 고친 버전입니다. <code>transferFrom</code> 경로로 하루 한도의 40배가 체결되는 걸 확인했습니다.</p>
-          <p class="en">Four SEC tokenized stock exemption conditions from a news article, written literally and then fixed. Trades through <code>transferFrom</code> went 40 times over the daily cap.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Solidity</span><span>Foundry</span></div>
-            <span class="pass mono">✓ 13 tests</span>
-          </div>
-        </a>
-
-        <a class="card wide reveal" data-cat="meetup" href="https://github.com/Andrewpark-hub/kgold-bar-receipt-nft" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">🏅</span><span class="date mono">KISA #30</span></div>
-          <h3>K-Gold Bar Receipt NFT</h3>
-          <p class="ko">수업 NFT 구조를 금괴 보관증으로 옮겼더니 같은 금괴로 보관증이 두 장 나왔습니다. 일련번호, KYC, 인출을 고치고 Sepolia에 배포했습니다.</p>
-          <p class="en">I moved the course NFT structure to gold bar receipts, and one bar could get two receipts. I fixed serials, KYC and redemption, then deployed it on Sepolia.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Solidity</span><span>Foundry</span><span>React</span></div>
-            <span class="pass mono">✓ 22 tests</span>
-          </div>
-        </a>
-
-        <a class="card wide reveal" data-cat="meetup" href="https://github.com/Andrewpark-hub/smart-contract-audit-lab" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">🛡️</span><span class="date mono">KISA #22</span></div>
-          <h3>Smart Contract Audit Lab</h3>
-          <p class="ko">교재에 나온 취약점 5종을 공격 컨트랙트와 고친 컨트랙트 한 쌍씩 만들고, Slither가 무엇을 놓치는지 표로 비교했습니다.</p>
-          <p class="en">Five textbook vulnerabilities, each as an attack and fixed contract pair, plus a table of what Slither caught and missed.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Solidity</span><span>Slither</span></div>
-            <span class="pass mono">✓ 10 tests</span>
-          </div>
-        </a>
-
-        <a class="card wide reveal" data-cat="meetup" href="https://github.com/Andrewpark-hub/multichain-wallet-lab" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">👛</span><span class="date mono">KISA #21</span></div>
-          <h3>Multichain Wallet Lab</h3>
-          <p class="ko">니모닉에서 EVM 주소까지 라이브러리 없이 계산해 보고, EIP-1559 트랜잭션을 한 단계씩 조립해서 서명했습니다.</p>
-          <p class="en">Derived an EVM address from a mnemonic without a library, and built and signed an EIP-1559 transaction step by step.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Node.js</span><span>ethers.js</span></div>
-            <span class="pass mono muted">scripts</span>
-          </div>
-        </a>
-
-        <a class="card wide reveal" data-cat="meetup" href="https://github.com/Andrewpark-hub/indy-did-credential-demo" target="_blank" rel="noopener">
-          <div class="card-top"><span class="emoji">🆔</span><span class="date mono">KISA #20</span></div>
-          <h3>Indy DID Credential Demo</h3>
-          <p class="ko">로컬 Indy 네트워크를 Docker로 띄우고 DID 등록, 증명서 발급, 제출 검증까지 흐름을 따라가 봤습니다.</p>
-          <p class="en">Ran a local Indy network in Docker and followed the flow from DID registration to issuing and verifying a credential.</p>
-          <div class="card-foot">
-            <div class="chips"><span>Python</span><span>Indy</span><span>Docker</span></div>
-            <span class="pass mono muted">scripts</span>
-          </div>
-        </a>
+        </div>
       </div>
-      <p class="note reveal">
-        <span class="ko">테스트 수는 각 저장소에서 직접 실행해 확인한 값입니다. 모든 저장소는 학습용이고 실제 서비스와 연결되어 있지 않습니다.</span>
-        <span class="en">Test counts come from running each repo myself. All repos are for learning and are not connected to any real service.</span>
+    </section>
+
+    <!-- 03 · REPOSITORY DIRECTORY -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">03 · Repository Index</div>
+          <h2 class="section-title" data-i18n="sec3_title">프로젝트 저장소 (10)</h2>
+        </div>
+        <p class="section-sub" data-i18n="sec3_note">
+          카드를 클릭하면 발견한 취약점과 수정 내용을 바로 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="repo-toolbar">
+        <div class="chip-row" id="repoFilters">
+          <button type="button" data-filter="all" class="chip active" data-i18n="f_all">전체 (10)</button>
+          <button type="button" data-filter="topic" class="chip" data-i18n="f_topic">직접 주제 (6)</button>
+          <button type="button" data-filter="meetup" class="chip" data-i18n="f_meetup">밋업데이 실습 (4)</button>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="repoSearch" class="search-input" type="text" placeholder="Java, Solidity, Circom..." aria-label="Filter repositories">
+        </div>
+      </div>
+
+      <div id="repoGrid" class="repo-grid"></div>
+
+      <p class="disclaimer" data-i18n="repo_disclaimer">
+        * 테스트 수는 각 저장소에서 직접 실행해 확인한 값입니다. 모든 저장소는 학습용이며 실제 금융 서비스와 연결되어 있지 않습니다.
       </p>
     </section>
 
-    <!-- ===== 경험 ===== -->
-    <section class="section" id="journey">
-      <p class="eyebrow mono reveal">03 / journey</p>
-      <h2 class="reveal"><span class="ko">경험</span><span class="en">Journey</span></h2>
-      <div class="journey">
-        <ul class="timeline reveal">
-          <li>
-            <span class="when mono">2026.12 ~ 2027.03</span>
-            <b class="ko">SeSAC 영등포 AI 핀테크 서비스 기획자 양성과정 3기</b><b class="en">SeSAC Yeongdeungpo, AI Fintech Service Planner Course (3rd cohort)</b>
-            <p class="ko">서울시 청년취업사관학교. 핀테크 서비스 기획과 데이터 분석, 피그마를 배우고 기업 연계 프로젝트까지 하는 420시간 과정입니다. (12월 14일 개강)</p>
-            <p class="en">A 420-hour course run by the Seoul youth job academy. I will learn fintech service planning, data analysis, and Figma, then work on a project with a partner company. (Starts Dec 14)</p>
-          </li>
-          <li class="now">
-            <span class="when mono">2026.11 ~ <span class="ko">현재</span><span class="en">now</span></span>
-            <b class="ko">과방 창업, 운영</b><b class="en">Founder of Gwabang</b>
-            <p class="ko">재학생 인증을 한 학생만 글을 쓰는 전국 대학생 커뮤니티. 기획, 개발, 마케팅을 혼자 하고 있고 웹과 아이폰 앱으로 운영 중입니다. (2026.11 앱스토어 출시) <a class="mono" href="https://gwabang.kr" target="_blank" rel="noopener">gwabang.kr ↗</a> <a class="mono" href="https://apps.apple.com/kr/app/id6836349405" target="_blank" rel="noopener">App Store ↗</a></p>
-            <p class="en">A nationwide community for university students where only verified students can post. I do the planning, development, and marketing on my own, and it runs on the web and as an iPhone app. (Released on the App Store in Nov 2026) <a class="mono" href="https://gwabang.kr" target="_blank" rel="noopener">gwabang.kr ↗</a> <a class="mono" href="https://apps.apple.com/kr/app/id6836349405" target="_blank" rel="noopener">App Store ↗</a></p>
-          </li>
-          <li class="now">
-            <span class="when mono">2026.11 ~ 12</span>
-            <b class="ko">iM뱅크 미래내일 일경험 프로젝트형 1기</b><b class="en">iM Bank Work Experience Program, Project Track</b>
-            <p class="ko">AI 트렌드세터. AI 에이전트 금융서비스 트렌드 분석과 서비스 기획 (8주)</p>
-            <p class="en">AI Trendsetter. Researching AI agent financial services and planning a service (8 weeks)</p>
-          </li>
-          <li class="now">
-            <span class="when mono">2026.07 ~ <span class="ko">현재</span><span class="en">now</span></span>
-            <b class="ko">순천향대 핀테크랩 학부연구생</b><b class="en">Undergraduate Researcher, SCH Fintech Lab</b>
-            <p class="ko">논문 「커밋-리빌과 영지식 증명을 이용한 스테이블코인 동결 절차의 보안성 및 비용 비교」를 한국디지털산업학회 2026 추계학술대회 구두 발표 논문으로 채택 (1저자, 2026.12). 블록체인과 토큰증권 세미나 참여</p>
-            <p class="en">First-author paper "Security and Cost Comparison of Stablecoin Freeze Procedures Using Commit-Reveal and Zero-Knowledge Proofs" accepted for an oral presentation at the Korean Society of Digital Industry 2026 Fall Conference (Dec 2026). Also taking part in blockchain and tokenized securities seminars</p>
-          </li>
-          <li>
-            <span class="when mono">2026.09, 2026.11</span>
-            <b class="ko">블록체인 밋업데이 20~22회차, 30회차 수료</b><b class="en">KISA Blockchain Meetup Day #20 to #22 and #30</b>
-            <p class="ko">한국인터넷진흥원, DID / Wallet / 보안 / NFT 과정 (각 7시간)</p>
-            <p class="en">Korea Internet &amp; Security Agency, DID / Wallet / Security / NFT (7 hours each)</p>
-          </li>
-          <li>
-            <span class="when mono">2025.02 ~ 2026.08</span>
-            <b class="ko">육군 병장 만기 전역</b><b class="en">Republic of Korea Army, Sergeant</b>
-            <p class="ko">모범분대장 표창, 화랑훈련 유공 표창</p>
-            <p class="en">Commendations as model squad leader and for the Hwarang exercise</p>
-          </li>
-          <li>
-            <span class="when mono">2025.03 ~</span>
-            <b class="ko">순천향대학교 컴퓨터소프트웨어공학과</b><b class="en">Soonchunhyang University, Computer Software Engineering</b>
-            <p class="ko">3학년, 경제금융학과 복수전공 예정 (2027.03 ~)</p>
-            <p class="en">3rd year, adding Economics &amp; Finance as a double major from March 2027</p>
-          </li>
-          <li>
-            <span class="when mono">2023.03 ~ 2025.02</span>
-            <b class="ko">평택대학교 융합소프트웨어학과</b><b class="en">Pyeongtaek University, Convergence Software</b>
-            <p class="ko">수료 후 순천향대로 편입. 학점 4.08 / 4.5, CT경진대회 3등 (신입생용 AI 챗봇)</p>
-            <p class="en">Transferred to Soonchunhyang after two years. GPA 4.08 / 4.5, 3rd place in CT Contest (AI chatbot for freshmen)</p>
-          </li>
-        </ul>
+    <!-- 04 · JOURNEY & PROPOSALS -->
+    <section id="journey" class="section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">04 · Experience &amp; Proposals</div>
+          <h2 class="section-title" data-i18n="sec4_title">경험과 직접 쓴 기획서</h2>
+        </div>
+      </div>
 
-        <div class="ideas reveal">
-          <p class="ideas-title mono"><span class="ko">직접 쓴 기획서</span><span class="en">Proposals I wrote</span></p>
-          <div class="idea">
-            <b>🪪 <span class="ko">금융회사 직원 확인 서비스</span><span class="en">Staff check for financial firms</span></b>
-            <p class="ko">증권사 직원을 사칭한 투자사기를 막으려고, 지금 연락한 사람이 진짜 직원인지 영지식 증명으로 확인하는 서비스를 설계했습니다. 직원 8,192명 규모의 회로를 직접 만들어 증명 시간(노트북에서 약 0.4초)을 재고 30쪽 발표자료로 정리했습니다.</p>
-            <p class="en">A service that uses a zero-knowledge proof to check whether the person contacting you really works at the financial firm they name, to stop investment scams that impersonate staff. I built a circuit for 8,192 employees and measured the proving time (about 0.4 s on a laptop), and we wrote it up as a 30-slide deck.</p>
-            <span class="idea-src"><span class="ko">2026.11, 핀테크랩 팀 (2명), 한국디지털산업학회 대학(원)생 아이디어 공모전 본선 진출</span><span class="en">Nov 2026, Fintech Lab team of two, finalist in the KSDI student idea contest</span></span>
+      <div class="journey-grid">
+        <div id="timelineList"></div>
+        <div class="card proposal-panel">
+          <div class="proposal-head">
+            <h3 style="margin:0; font-size:16px; font-weight:500;" data-i18n="prop_title">직접 쓴 기획서 (5)</h3>
+            <span class="mono" style="font-size:11px; color:var(--text-3);">Architecture &amp; Specs</span>
           </div>
-          <div class="idea">
-            <b>🏬 Local-Link</b>
-            <p class="ko">대구 동성로 공실 상가를 토큰증권으로 나눠 시민이 소액 투자하는 플랫폼. 신탁 구조와 배당 검증 방식을 설계해 28쪽 제안서로 썼습니다.</p>
-            <p class="en">A platform that splits empty shops in downtown Daegu into tokenized securities for small investors. I designed the trust structure and dividend checks in a 28-page proposal.</p>
-            <span class="idea-src"><span class="ko">캡스톤 졸업작품 (단독, 2026.09 ~), 핀테크 아이디어 공모전</span><span class="en">Solo capstone project (from Sep 2026), fintech idea contest</span></span>
-          </div>
-          <div class="idea">
-            <b>🪙 <span class="ko">K-Gold 설계</span><span class="en">K-Gold design</span></b>
-            <p class="ko">토큰 1개가 금 1그램인 B2B 정산 시스템. 보유고 증명, 회로차단기, 무역 에스크로까지 설계했고, 이후 위의 K-Gold 랩 두 개로 직접 코드로 옮겼습니다.</p>
-            <p class="en">A B2B settlement system where 1 token is 1 gram of gold, with proof of reserve, a circuit breaker, and a trade escrow. I later wrote it as code in the two K-Gold labs above.</p>
-            <span class="idea-src"><span class="ko">2026.09, 핀테크 아이디어 공모전</span><span class="en">Sep 2026, fintech idea contest</span></span>
-          </div>
-          <div class="idea">
-            <b>🏠 <span class="ko">전세지킴체인</span><span class="en">Jeonse Guard Chain</span></b>
-            <p class="ko">보증금을 에스크로에 두고 등기 권리 변동을 감시하는 전세사기 예방 플랫폼. 앱 화면 프로토타입 4종을 만들었습니다.</p>
-            <p class="en">A platform against rental deposit fraud that holds the deposit in escrow and watches for changes in property rights. We made 4 app screen prototypes.</p>
-            <span class="idea-src"><span class="ko">2026.10, 핀테크랩 팀, AI·디지털 사회문제 해결 챌린지</span><span class="en">Oct 2026, Fintech Lab team, AI and digital social challenge</span></span>
-          </div>
-          <div class="idea">
-            <b>🔎 <span class="ko">위험지갑 인텔리전스</span><span class="en">Risky Wallet Intelligence</span></b>
-            <p class="ko">피싱에 쓰인 가상자산 지갑 주소를 모으고 온체인 분석으로 위험한 지갑을 먼저 찾아 거래소, 금융권, 수사기관과 공유하는 체계를 제안했습니다.</p>
-            <p class="en">A proposal to collect wallet addresses used in phishing, flag risky wallets early with on-chain analysis, and share them with exchanges, banks, and investigators.</p>
-            <span class="idea-src"><span class="ko">2026.09 ~ 10, KISA 대국민 혁신 정책 제안 공모전</span><span class="en">Sep to Oct 2026, KISA policy proposal contest</span></span>
-          </div>
+          <div id="proposalList"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 기록 ===== -->
-    <section class="section" id="writing">
-      <p class="eyebrow mono reveal">04 / writing</p>
-      <h2 class="reveal"><span class="ko">링크드인 학습 기록</span><span class="en">Study notes on LinkedIn</span></h2>
-      <ul class="posts reveal">
-        <li><span class="mono">11.29</span><span class="ko">스테이블코인 동결 절차를 네 가지로 만들어 보면 가스는 얼마나 더 들까</span><span class="en">How much more gas a safer stablecoin freeze costs, built four ways</span></li>
-        <li><span class="mono">11.25</span><span class="ko">원화 스테이블코인을 발행사 입장에서 직접 만들어 보면 어디서 막힐까</span><span class="en">Where it gets stuck when you build a KRW stablecoin as the issuer</span></li>
-        <li><span class="mono">11.07</span><span class="ko">수업에서 만든 NFT를 금괴 보관증으로 바꾸면 어디가 깨질까</span><span class="en">What breaks when you turn a class NFT into a gold bar receipt</span></li>
-        <li><span class="mono">11.01</span><span class="ko">컨트랙트가 끝났는데 발행사에게 서버가 왜 필요할까</span><span class="en">Why an issuer still needs a server after the contract is done</span></li>
-        <li><span class="mono">10.28</span><span class="ko">무역 에스크로를 만들며 본 "기한 규칙이 누구에게 유리한가"</span><span class="en">Who a deadline rule favors, from building a trade escrow</span></li>
-        <li><span class="mono">10.11</span><span class="ko">스테이블코인 동결 절차에 영지식 증명을 붙여 본 과정</span><span class="en">Adding a zero-knowledge proof to a stablecoin freeze</span></li>      </ul>
-      <a class="more reveal" href="https://www.linkedin.com/in/%EC%A0%95%EC%96%B8-%EB%B0%95-975ab1323/recent-activity/all/" target="_blank" rel="noopener">
-        <span class="ko">글 전체 보기 ↗</span><span class="en">See all posts ↗</span>
-      </a>
+    <!-- 05 · WRITING -->
+    <section id="writing" class="section">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">05 · Study Notes</div>
+          <h2 class="section-title" data-i18n="sec5_title">링크드인 학습 기록</h2>
+        </div>
+        <a href="https://www.linkedin.com/in/%EC%A0%95%EC%96%B8-%EB%B0%95-975ab1323/recent-activity/all/" target="_blank" rel="noopener" class="link-arrow" style="font-size:14px;">
+          <span data-i18n="notes_all">전체 27편 보기</span> ↗
+        </a>
+      </div>
+
+      <div id="notesList" class="notes-list"></div>
     </section>
 
-    <!-- ===== 연락 ===== -->
-    <section class="contact reveal">
-      <h2><span class="ko">이야기 나눠요</span><span class="en">Let's talk</span></h2>
-      <p class="ko">블록체인, 토큰증권, 스테이블코인 이야기라면 언제든 환영합니다. 링크드인 메시지로 연락 주세요.</p>
-      <p class="en">Happy to talk about blockchain, tokenized securities, or stablecoins. Message me on LinkedIn.</p>
-      <div class="hero-btns center">
-        <a class="btn primary" href="https://www.linkedin.com/in/%EC%A0%95%EC%96%B8-%EB%B0%95-975ab1323/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/Andrewpark-hub" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn" href="https://gwabang.kr" target="_blank" rel="noopener"><span class="ko">과방</span><span class="en">Gwabang</span> ↗</a>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="card contact-card">
+        <div style="max-width:540px;">
+          <h2 class="section-title" style="font-size:26px; margin-bottom:8px;" data-i18n="footer_title">이야기 나눠요</h2>
+          <p class="card-desc" data-i18n="footer_desc">
+            블록체인, 토큰증권, 스테이블코인, 스마트 컨트랙트 보안 이야기라면 언제든 환영합니다. 링크드인 메시지로 편하게 연락 주세요.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="https://www.linkedin.com/in/%EC%A0%95%EC%96%B8-%EB%B0%95-975ab1323/" target="_blank" rel="noopener" class="pill-btn pill-btn-primary">
+            <span>LinkedIn DM</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a href="https://github.com/Andrewpark-hub" target="_blank" rel="noopener" class="pill-btn pill-btn-outline">
+            <span>GitHub</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </div>
-    </section>
+
+      <div class="footer-bottom">
+        <span>© 2026 Jungun Park</span>
+        <span>jungunpark.com</span>
+      </div>
+    </footer>
   </main>
 
-  <footer class="footer mono">© 2026 Jungun Park</footer>
+  <!-- REPOSITORY DETAIL MODAL -->
+  <div id="repoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-dialog">
+      <div class="card-top-row" style="align-items:flex-start;">
+        <div>
+          <div id="mCategory" class="mono" style="font-size:11px; color:var(--blue-text); margin-bottom:4px;"></div>
+          <h3 id="mTitle" style="margin:0; font-size:22px; font-weight:400; letter-spacing:-0.02em;"></h3>
+        </div>
+        <button id="mClose" type="button" class="icon-btn icon-btn-sq" aria-label="Close modal">✕</button>
+      </div>
+
+      <p id="mSummary" class="card-desc"></p>
+
+      <div class="modal-box">
+        <div>
+          <div class="mono" style="font-size:11px; font-weight:500; color:var(--red); margin-bottom:4px;">EXPLOIT / EDGE CASE FOUND</div>
+          <div id="mExploit" style="font-size:13.5px; line-height:1.6;"></div>
+        </div>
+        <div class="modal-box-div">
+          <div class="mono" style="font-size:11px; font-weight:500; color:var(--green); margin-bottom:4px;">FIX &amp; VERIFICATION</div>
+          <div id="mFix" style="font-size:13.5px; line-height:1.6;"></div>
+        </div>
+      </div>
+
+      <div class="card-top-row">
+        <div id="mTags" class="tag-list"></div>
+        <a id="mLink" href="#" target="_blank" rel="noopener" class="pill-btn pill-btn-primary-sm">
+          <span>Open on GitHub</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>
