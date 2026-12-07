@@ -409,7 +409,7 @@ const TIMELINE = [
   { period: "2026.07 – 현재", active: true, title_ko: "순천향대 핀테크랩 학부연구생", title_en: "Undergraduate Researcher · SCH Fintech Lab", desc_ko: "스테이블코인 동결 절차 논문 KSDI 2026 추계학술대회 구두 발표 채택 (1저자). 블록체인·STO 세미나 참여.", desc_en: "First-author KSDI 2026 oral paper on Commit-Reveal & ZK stablecoin freeze procedures." },
   { period: "2026.09, 11", active: false, title_ko: "KISA 블록체인 밋업데이 #20–22, #30 수료", title_en: "KISA Blockchain Meetup Day #20–22, #30", desc_ko: "한국인터넷진흥원 DID / Wallet / 스마트 컨트랙트 보안 / NFT 과정 수료.", desc_en: "Completed KISA intensive tracks on DID, Wallet internals, Security Auditing, and NFTs." },
   { period: "2025.02 – 2026.08", active: false, title_ko: "육군 병장 만기 전역", title_en: "Republic of Korea Army · Sergeant", desc_ko: "모범분대장 표창, 화랑훈련 유공 표창.", desc_en: "Awarded Model Squad Leader and Hwarang Exercise Commendations." },
-  { period: "2025.03 –", active: false, title_ko: "순천향대학교 컴퓨터소프트웨어공학과", title_en: "Soonchunhyang University · Computer Software Eng.", desc_ko: "3학년 재학, 2027.03 경제금융학과 복수전공 예정.", desc_en: "3rd year; adding Economics & Finance double major from March 2027." },
+  { period: "2025.03 –", active: false, title_ko: "순천향대학교 컴퓨터소프트웨어공학과", title_en: "Soonchunhyang University · Computer Software Eng.", desc_ko: "3학년 재학, 경제금융학과 복수전공.", desc_en: "3rd year; double majoring in Economics & Finance." },
   { period: "2023.03 – 2025.02", active: false, title_ko: "평택대학교 융합소프트웨어학과 (편입 전)", title_en: "Pyeongtaek University · Convergence Software", desc_ko: "학점 4.08 / 4.5, CT경진대회 3등 (신입생용 AI 챗봇).", desc_en: "GPA 4.08 / 4.5; 3rd Place at CT Competition (AI chatbot for freshmen)." }
 ];
 
