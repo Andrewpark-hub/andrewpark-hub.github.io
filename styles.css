@@ -978,6 +978,11 @@ button {
   .repo-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* 카드 수가 홀수면 마지막 카드가 한 줄을 다 쓴다 (빈칸 방지) */
+  .repo-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .repo-card {
