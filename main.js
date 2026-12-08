@@ -277,8 +277,8 @@ const REPOS = [
   {
     id: "stock-order", category: "topic", domain: "BROKERAGE · ORDER", date: "2026.12",
     title: "Stock Order & Settlement Lab",
-    summary_ko: "스테이블코인만 만들다가 블록체인 없이 증권사 주문 시스템을 짜 본 저장소. 주문 접수, 호가창 매칭(가격 우선, 시간 우선), 정정과 취소, T+2 결제까지.",
-    summary_en: "A brokerage order system without blockchain: order entry, price-time priority matching, modify and cancel, and T+2 settlement.",
+    summary_ko: "증권사 주문 시스템을 Spring Boot로 만든 저장소. 주문 접수, 호가창 매칭(가격 우선, 시간 우선), 정정과 취소, T+2 결제까지.",
+    summary_en: "A brokerage order system in Spring Boot: order entry, price-time priority matching, modify and cancel, and T+2 settlement.",
     exploit_ko: "계좌 잠금을 빼면 50만 원 계좌에서 10만 원 매수 10개가 전부 접수됨. 처음 테스트는 같은 종목이라 종목 잠금이 대신 막아 줘서 잠금을 빼도 통과했음.",
     exploit_en: "Without the account lock, ten 100,000 KRW buys all pass on a 500,000 KRW account. The first test used one stock, so the stock lock hid the missing account lock.",
     fix_ko: "계좌 행 FOR UPDATE 잠금, 체결 때는 돈과 주식을 묶어 두고 결제일에 이동. Redis는 현재가와 중복 주문키, Kafka는 커밋 뒤 체결 통보.",
