@@ -28,8 +28,8 @@ const I18N = {
     spot1_title: "커밋-리빌과 영지식 증명을 이용한 스테이블코인 동결 절차의 보안성 및 비용 비교",
     spot1_desc: "발행사가 불법 자산을 동결할 때 발생하는 선행매매와 프라이버시 노출 문제를 해결하기 위해 커밋-리빌과 Groth16 영지식 증명을 컨트랙트와 회로로 구현해 비교했습니다. 초기 회로에서 증명을 복사해 타 주소를 동결할 수 있는 취약점을 발견하고 테스트로 고정했습니다.",
     spot1_chart_title: "동결 절차 아키텍처 트레이드오프 요약",
-    spot2_desc: "발행사 관점에서 원화 스테이블코인을 9단계로 나눠 매주 1단계씩 구현 중입니다. 발행 시점 KYC만 체크할 때 발생하는 미인증 주소 우회 전송을 발견해 모든 이동 양측 검증으로 수정했습니다.",
-    spot2_prog: "진행률 · Stage 3 KYC 완료",
+    spot2_desc: "발행사 관점에서 원화 스테이블코인을 9단계로 나눠 구현 중입니다 (5단계 완료). 양측 KYC, 동결 후 7일 대기 소각에 이어 발행사 키 탈취에 대비한 일일 발행 한도 상수화와 감사인 전용 정지 해제까지 검증했습니다.",
+    spot2_prog: "진행률 · Stage 5 한도·긴급정지 완료",
     spot3_title: "과방 (Gwabang) — 전국 대학생 커뮤니티",
     spot3_desc: "재학생 인증을 통과한 학생만 글을 쓸 수 있는 커뮤니티를 1인으로 기획·개발·마케팅하여 웹과 iOS 앱스토어에 동시 출시·운영하고 있습니다.",
     sec2_title: "저장소마다 같은 4단계로 검증합니다",
@@ -77,8 +77,8 @@ const I18N = {
     spot1_title: "Security & Cost Comparison of Stablecoin Freeze Procedures Using Commit-Reveal and Zero-Knowledge Proofs",
     spot1_desc: "Implemented and benchmarked Commit-Reveal vs. Groth16 ZK proofs to mitigate front-running and privacy leaks during issuer asset freezes. Discovered a proof-replay vulnerability in the initial circuit that allowed freezing arbitrary addresses.",
     spot1_chart_title: "Freeze Architecture Trade-off Summary",
-    spot2_desc: "Building a KRW stablecoin from the issuer's perspective in 9 weekly stages (Stage 3 KYC complete). Found that mint-only KYC checks allowed transfers to unverified addresses; fixed by enforcing sender/receiver checks on every transfer.",
-    spot2_prog: "Progress · Stage 3 KYC Complete",
+    spot2_desc: "Building a KRW stablecoin from the issuer's side in 9 stages (Stage 5 complete). Covers two-sided KYC, 7-day freeze-before-burn, constant daily issue caps against key theft, and auditor-only unpause.",
+    spot2_prog: "Progress · Stage 5 Cap & Pause Complete",
     spot3_title: "Gwabang — Verified University Community",
     spot3_desc: "Solo-founded nationwide university community gated by student verification. Handled product, engineering, and launch across Web and iOS App Store.",
     sec2_title: "Every repo follows the same four steps",
@@ -105,65 +105,59 @@ const I18N = {
 
 const CASES = {
   krws: {
-    repo: "krw-stablecoin-lab · 30 tests",
+    repo: "krw-stablecoin-lab · 52 tests",
     steps: [
       {
         badge: "STEP 01 · RULE", badgeClass: "badge-blue",
-        title_ko: "규칙: KYC 인증된 이용자만 원화 스테이블코인을 보유할 수 있다",
-        title_en: "Rule: Only KYC-verified users may hold KRWS",
-        body_ko: "원화 스테이블코인 발행사 정책에서 '미인증 지갑은 토큰을 보유할 수 없다'는 핵심 컴플라이언스 문장을 추출해 Stage 3 요구사항으로 정의했습니다.",
-        body_en: "Extracted a core compliance requirement from KRW stablecoin issuer specs: unverified addresses must never hold tokens.",
-        file: "SPEC_STAGE_03_KYC.md", status: "RULE DEFINED", statusClass: "badge-blue",
-        code: `// Stage 3 Compliance Requirement
-// Issuer must ensure KRWS circulates strictly
-// among KYC-verified accounts.
-
-Invariant:
-  ∀ account a: balanceOf(a) > 0  ==>  isKYCVerified(a) == true`
+        title_ko: "규칙: 발행사 키가 탈취되어도 하루 발행 한도(1억 원)를 넘길 수 없다",
+        title_en: "Rule: Even a compromised issuer key cannot mint over 100M KRW/day",
+        body_ko: "5단계에서 발행사 개인키 유출 사고 시 피해 규모를 묶기 위해 일일 발행 한도(1억 원)와 긴급 정지(Circuit Breaker) 규칙을 도입했습니다.",
+        body_en: "In Stage 5, introduced a 100M KRW daily issuance cap and emergency pause to bound blast radius if the issuer key is stolen.",
+        file: "05_LimitPause.md", status: "STAGE 5 RULE", statusClass: "badge-blue",
+        code: `// Stage 5 Blast-Radius Containment
+// 1. Daily issuance <= 100,000,000 KRWS (even with valid reserve)
+// 2. Issuer or Auditor can pause(); only Auditor can unpause()`
       },
       {
         badge: "STEP 02 · NAIVE CODE", badgeClass: "badge-neutral",
-        title_ko: "초기 구현: mint() 시점에만 KYC 검증 적용",
-        title_en: "Initial Version: Check KYC only on mint()",
-        body_ko: "가장 먼저 떠오른 방식으로 발행 함수(mint)에 onlyVerified 체크를 붙였습니다. 발행 시점에는 미인증 지갑으로 발행이 정상 차단됩니다.",
-        body_en: "Applied a straightforward KYC check inside mint(). Minting directly to an unverified address reverts as expected.",
-        file: "src/KRWS_v1.sol", status: "VULNERABLE", statusClass: "badge-amber",
-        code: `function mint(address to, uint256 amount) external onlyIssuer {
-    require(kycApproved[to], "KRWS: recipient not KYC verified");
-    _mint(to, amount);
+        title_ko: "초기 구현: 발행사가 setDailyLimit()으로 한도를 조정 가능하게 작성",
+        title_en: "Initial Version: Let issuer update cap via setDailyLimit()",
+        body_ko: "나중에 한도를 유연하게 바꿀 생각으로 NaiveLimitKRWS에 발행사 전용 setDailyLimit 함수를 두었습니다.",
+        body_en: "Added an onlyOwner setDailyLimit() setter in NaiveLimitKRWS for operational flexibility.",
+        file: "test/naive/NaiveLimitKRWS.sol", status: "VULNERABLE", statusClass: "badge-amber",
+        code: `function setDailyLimit(uint256 newLimit) external onlyOwner {
+    dailyIssueLimit = newLimit;
 }
-
-// transfer() inherited directly from ERC20 without override`
+// If the issuer key is stolen, the thief IS onlyOwner!`
       },
       {
         badge: "STEP 03 · EXPLOIT", badgeClass: "badge-red",
-        title_ko: "깨뜨려 보기: 인증된 수신자가 미인증 주소로 2차 전송",
-        title_en: "Break It: Verified holder forwards tokens to unverified address",
-        body_ko: "KYC를 통과한 Alice가 발행받은 KRWS를 미인증 주소 Bob에게 transfer() 하면 아무 제약 없이 통과되어 규제가 무력화됩니다.",
-        body_en: "KYC-verified Alice transfers KRWS to unverified Bob via standard transfer(), bypassing the compliance invariant completely.",
-        file: "test/KRWS.t.sol", status: "test_Exploit_ PASS", statusClass: "badge-red",
-        code: `function test_Exploit_UnverifiedReceivesViaTransfer() public {
-    krwsV1.mint(aliceKYC, 1_000_000);
-
-    vm.prank(aliceKYC);
-    krwsV1.transfer(bobUnverified, 500_000);
-
-    // Invariant broken: unverified wallet now holds KRWS
-    assertEq(krwsV1.balanceOf(bobUnverified), 500_000);
+        title_ko: "깨뜨려 보기: 키 탈취범이 한도부터 10억으로 올린 뒤 전액 발행",
+        title_en: "Break It: Key thief raises limit first, then mints 1B KRWS",
+        body_ko: "한도는 발행사 키가 털렸을 때를 대비한 장치인데, 키를 훔친 공격자가 setDailyLimit으로 한도를 먼저 높이고 10억 원을 한 번에 찍는 시나리오를 재현했습니다.",
+        body_en: "Reproduced how an attacker with the stolen issuer key simply calls setDailyLimit(1B) before minting the entire reserve.",
+        file: "test/05_LimitPause.t.sol", status: "test_Exploit_ PASS", statusClass: "badge-red",
+        code: `function test_Exploit_ThiefRaisesLimit() public {
+    vm.startPrank(stolenIssuerKey);
+    naive.setDailyLimit(1_000_000_000);
+    naive.issue(attacker, 1_000_000_000);
+    vm.stopPrank();
+    assertEq(naive.balanceOf(attacker), 1_000_000_000);
 }`
       },
       {
         badge: "STEP 04 · FIX & LIMIT", badgeClass: "badge-green",
-        title_ko: "수정 및 한계: _update() 훅 양측 검증 + 오프체인 한계 명시",
-        title_en: "Fix & Limits: Enforce KYC in _update() + document remaining limits",
-        body_ko: "OpenZeppelin ERC20의 _update() 훅을 오버라이드해 모든 전송에서 송신·수신 양측 KYC를 검증했습니다. 온체인 화이트리스트가 오프체인 신원 도용까지는 막지 못하는 한계를 test_Limit_으로 남겼습니다.",
-        body_en: "Overrode ERC20 _update() to verify both sender and recipient on every transfer, and documented off-chain identity spoofing bounds in test_Limit_.",
-        file: "src/KRWS_v2.sol", status: "30/30 TESTS PASS", statusClass: "badge-green",
-        code: `function _update(address from, address to, uint256 value) internal override {
-    if (from != address(0)) require(kycApproved[from], "KRWS: sender not verified");
-    if (to   != address(0)) require(kycApproved[to],   "KRWS: recipient not verified");
-    super._update(from, to, value);
-}`
+        title_ko: "수정 및 한계: 상수(constant) 한도 + 감사인 전용 해제, 자정 경계 한계 기록",
+        title_en: "Fix & Limits: Constant cap + auditor-only unpause + midnight boundary test",
+        body_ko: "한도를 constant로 고정하고 unpause 권한을 감사인으로만 분리했습니다. 다만 UTC 자정 직전·직후 2초 사이에 2억 원이 발행되는 경계 한계를 test_Limit_TwiceAroundMidnight로 남겼습니다.",
+        body_en: "Hardcoded DAILY_ISSUE_LIMIT as a constant and restricted unpause() to auditor, while documenting the 2x UTC midnight boundary in test_Limit_.",
+        file: "src/KRWS.sol", status: "52/52 TESTS PASS", statusClass: "badge-green",
+        code: `uint256 public constant DAILY_ISSUE_LIMIT = 100_000_000;
+
+function unpause() external {
+    if (msg.sender != auditor) revert ONLY_AUDITOR();
+    paused = false;
+} // + test_Limit_TwiceAroundMidnight & test_Limit_AuditorCanHaltForever`
       }
     ]
   },
@@ -283,13 +277,13 @@ const REPOS = [
   {
     id: "krws", category: "topic", domain: "STABLECOIN", date: "2026.11 ~",
     title: "KRW Stablecoin Lab (KRWS)",
-    summary_ko: "원화 스테이블코인을 발행사 입장에서 9단계로 나눠 매주 1단계씩 구현 중 (현재 3단계 KYC 완료).",
-    summary_en: "Implementing a KRW stablecoin from the issuer's perspective in 9 weekly stages (Stage 3 KYC complete).",
-    exploit_ko: "발행 시점에만 KYC를 확인해 인증된 수신자가 미인증 주소로 2차 전송할 수 있는 규제 우회 발견.",
-    exploit_en: "Mint-only KYC allowed verified recipients to forward tokens to unverified addresses.",
-    fix_ko: "_update() 훅에서 모든 이동 시 송신·수신 양측 KYC를 검증하도록 수정.",
-    fix_en: "Enforced sender and recipient KYC checks on all transfers inside _update().",
-    tech: ["Solidity", "Foundry", "OpenZeppelin"], tests: "✓ 30 tests",
+    summary_ko: "원화 스테이블코인을 발행사 입장에서 9단계로 나눠 구현 중 (현재 5단계 일일 발행 한도·긴급 정지 완료).",
+    summary_en: "Implementing a KRW stablecoin from the issuer's side in 9 stages (Stage 5 daily issuance cap & emergency pause complete).",
+    exploit_ko: "미인증 주소 2차 전송(3단계), 비동결 지갑 즉시 소각(4단계), 키 탈취범의 발행 한도 상향(5단계) 취약점 등을 단계별로 재현.",
+    exploit_en: "Reproduced unverified secondary transfers (S3), unfrozen burn (S4), and stolen-key cap escalation (S5).",
+    fix_ko: "_update 양측 KYC·동결 검사, 7일 대기 후 소각, 상수 한도(1억) 및 감사인 전용 unpause 분리.",
+    fix_en: "Enforced _update KYC/freeze hooks, 7-day burn timelock, constant 100M cap, and auditor-only unpause.",
+    tech: ["Solidity", "Foundry", "OpenZeppelin"], tests: "✓ 52 tests",
     url: "https://github.com/Andrewpark-hub/krw-stablecoin-lab"
   },
   {
