@@ -428,7 +428,7 @@ const PROPOSALS = [
 ];
 
 const NOTES = [
-  { date: "12.08", tag: "Order System", ko: "스테이블코인만 만들던 제가 증권사 주문 시스템을 짜 보면 어디서 막힐까", en: "What happens when someone who only built stablecoins writes a brokerage order system" },
+  { date: "12.08", tag: "Order System", ko: "스테이블코인만 만들다가 증권사 주문 시스템을 짜 보면 어디서 막힐까", en: "What happens when someone who only built stablecoins writes a brokerage order system" },
   { date: "11.29", tag: "ZK & Gas", ko: "스테이블코인 동결 절차를 네 가지로 만들어 보면 가스는 얼마나 더 들까", en: "How much more gas a safer stablecoin freeze costs, built four ways" },
   { date: "11.25", tag: "KRWS", ko: "원화 스테이블코인을 발행사 입장에서 직접 만들어 보면 어디서 막힐까", en: "Where it gets stuck when you build a KRW stablecoin as the issuer" },
   { date: "11.07", tag: "RWA NFT", ko: "수업에서 만든 NFT를 금괴 보관증으로 바꾸면 어디가 깨질까", en: "What breaks when you turn a class NFT into a gold bar receipt" },
