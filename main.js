@@ -48,7 +48,7 @@ const I18N = {
     sec4_title: "경험과 직접 쓴 기획서",
     prop_title: "직접 쓴 기획서 (5)",
     sec5_title: "링크드인 학습 기록",
-    notes_all: "전체 27편 보기",
+    notes_all: "전체 29편 보기",
     footer_title: "이야기 나눠요",
     footer_desc: "블록체인, 토큰증권, 스테이블코인, 금융IT 이야기라면 언제든 환영합니다. 링크드인 메시지로 편하게 연락 주세요."
   },
@@ -97,7 +97,7 @@ const I18N = {
     sec4_title: "Journey & Technical Proposals",
     prop_title: "Proposals Written (5)",
     sec5_title: "Study Notes on LinkedIn",
-    notes_all: "View all 27 posts",
+    notes_all: "View all 29 posts",
     footer_title: "Let's talk",
     footer_desc: "Always open to discussing blockchain, tokenized securities, stablecoins, and financial IT. Reach out anytime via LinkedIn DM."
   }
@@ -428,12 +428,12 @@ const PROPOSALS = [
 ];
 
 const NOTES = [
+  { date: "12.08", tag: "Order System", ko: "스테이블코인만 만들던 제가 증권사 주문 시스템을 짜 보면 어디서 막힐까", en: "What happens when someone who only built stablecoins writes a brokerage order system" },
   { date: "11.29", tag: "ZK & Gas", ko: "스테이블코인 동결 절차를 네 가지로 만들어 보면 가스는 얼마나 더 들까", en: "How much more gas a safer stablecoin freeze costs, built four ways" },
   { date: "11.25", tag: "KRWS", ko: "원화 스테이블코인을 발행사 입장에서 직접 만들어 보면 어디서 막힐까", en: "Where it gets stuck when you build a KRW stablecoin as the issuer" },
   { date: "11.07", tag: "RWA NFT", ko: "수업에서 만든 NFT를 금괴 보관증으로 바꾸면 어디가 깨질까", en: "What breaks when you turn a class NFT into a gold bar receipt" },
   { date: "11.01", tag: "STO Server", ko: "컨트랙트가 끝났는데 발행사에게 서버가 왜 필요할까", en: "Why an issuer still needs a server after the contract is done" },
-  { date: "10.28", tag: "Escrow", ko: "무역 에스크로를 만들며 본 \"기한 규칙이 누구에게 유리한가\"", en: "Who a deadline rule favors, from building a trade escrow" },
-  { date: "10.11", tag: "Groth16", ko: "스테이블코인 동결 절차에 영지식 증명을 붙여 본 과정", en: "Adding a zero-knowledge proof to a stablecoin freeze" }
+  { date: "10.28", tag: "Escrow", ko: "무역 에스크로를 만들며 본 \"기한 규칙이 누구에게 유리한가\"", en: "Who a deadline rule favors, from building a trade escrow" }
 ];
 
 // State
