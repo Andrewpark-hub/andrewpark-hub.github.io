@@ -645,6 +645,19 @@ button {
   gap: 20px;
 }
 
+.spotlight-row-2 {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .spotlight-row-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .spotlight-sub {
   padding: 24px;
   flex: 1;

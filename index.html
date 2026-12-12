@@ -106,8 +106,9 @@
 
           <p class="hero-bio" data-i18n="hero_bio">
             순천향대학교 컴퓨터소프트웨어공학과 3학년이자 핀테크랩 학부연구생 <strong>박정언</strong>입니다.
-            스테이블코인 동결 절차의 보안성과 비용을 비교한 논문으로 2026 한국디지털산업학회 구두 발표(1저자)에 채택됐으며,
-            실제 금융 규제를 Solidity·ZK 회로·백오피스로 구현하고 취약점을 검증합니다.
+            2026 한국디지털산업학회 추계학술대회에서 스테이블코인 동결 절차 논문으로 <strong>우수논문상(1저자)</strong>,
+            영지식 증명 기반 직원 확인 서비스로 <strong>아이디어 공모전 최우수상</strong>을 수상했으며,
+            금융 규칙을 컨트랙트·ZK 회로·백오피스로 구현하고 취약점을 검증합니다.
           </p>
 
           <div class="hero-actions">
@@ -146,8 +147,12 @@
               <dd>Smart Contract · ZK · Stablecoin · STO</dd>
             </div>
             <div class="meta-row">
-              <dt data-i18n="meta_paper_k">최근 논문</dt>
-              <dd data-i18n="meta_paper_v">KSDI 2026 추계학술대회 (1저자·구두)</dd>
+              <dt data-i18n="meta_paper_k">논문 수상</dt>
+              <dd data-i18n="meta_paper_v">KSDI 2026 우수논문상 (1저자·구두)</dd>
+            </div>
+            <div class="meta-row">
+              <dt data-i18n="meta_award_k">공모전 수상</dt>
+              <dd data-i18n="meta_award_v">KSDI 2026 아이디어 공모전 최우수상</dd>
             </div>
             <div class="meta-row">
               <dt data-i18n="meta_ship_k">운영 서비스</dt>
@@ -193,36 +198,35 @@
         <article class="card card-interactive spotlight-main">
           <div>
             <div class="card-top-row">
-              <span class="badge badge-blue mono">RESEARCH PAPER · 1ST AUTHOR</span>
-              <span class="mono" style="font-size:12px; color:var(--text-3);">KSDI 2026 Fall · Oral</span>
+              <span class="badge badge-blue mono">BEST PAPER AWARD · 1ST AUTHOR</span>
+              <span class="mono" style="font-size:12px; color:var(--text-3);">KSDI 2026 우수논문상</span>
             </div>
             <h3 class="card-title-lg" data-i18n="spot1_title">
               커밋-리빌과 영지식 증명을 이용한 스테이블코인 동결 절차의 보안성 및 비용 비교
             </h3>
             <p class="card-desc" data-i18n="spot1_desc">
-              발행사가 불법 자산을 동결할 때 발생하는 선행매매와 프라이버시 노출 문제를 해결하기 위해
-              커밋-리빌과 Groth16 영지식 증명을 컨트랙트와 회로로 구현해 비교했습니다. 초기 회로에서 증명을 복사해 타 주소를 동결할 수 있는 취약점을 발견하고 테스트로 고정했습니다.
+              온체인 멀티시그 동결의 대상 사전 노출과 사유 미검증 공백을 4가지 설계로 구현해 비교했습니다. 솔트 커밋-리빌은 1.4% 추가 가스로 승인 대기 중 노출을 막았고, 대상 주소를 공개 입력에 결속한 Groth16 증명은 증명 복사를 통한 무관한 주소 동결 공격을 차단하며 사유 4,096개에서도 증명 중앙값 0.3초 이내를 유지함을 실증했습니다.
             </p>
 
             <div class="tradeoff-box">
               <div class="tradeoff-head">
-                <span style="font-weight:500;" data-i18n="spot1_chart_title">동결 절차 아키텍처 트레이드오프 요약</span>
-                <span class="mono" style="font-size:11px; color:var(--text-3);">Circom · snarkjs · Solidity</span>
+                <span style="font-weight:500;" data-i18n="spot1_chart_title">동결 멀티시그 실험 결과 요약</span>
+                <span class="mono" style="font-size:11px; color:var(--text-3);">Solidity · Circom · Groth16</span>
               </div>
               <div class="tradeoff-bars">
                 <div class="bar-card">
                   <div class="bar-meta">
-                    <span style="color:var(--text-2);">Commit-Reveal</span>
-                    <span class="mono" style="color:var(--amber);">2-tx · Low Gas</span>
+                    <span style="color:var(--text-2);">Commit-Reveal (B)</span>
+                    <span class="mono" style="color:var(--amber);">+1.4% Gas · 253.9k</span>
                   </div>
-                  <div class="bar-track"><div class="bar-fill" style="width:38%; background:var(--amber);"></div></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:42%; background:var(--amber);"></div></div>
                 </div>
                 <div class="bar-card">
                   <div class="bar-meta">
-                    <span style="color:var(--text-2);">Groth16 ZK Proof</span>
-                    <span class="mono" style="color:var(--blue-text);">1-tx · Privacy+</span>
+                    <span style="color:var(--text-2);">Target-Bound ZK (D)</span>
+                    <span class="mono" style="color:var(--blue-text);">2.03× Gas · &lt;0.3s</span>
                   </div>
-                  <div class="bar-track"><div class="bar-fill" style="width:82%; background:var(--blue);"></div></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:85%; background:var(--blue);"></div></div>
                 </div>
               </div>
             </div>
@@ -239,50 +243,74 @@
           </div>
         </article>
 
-        <div class="spotlight-side">
-          <article class="card card-interactive spotlight-sub">
-            <div>
-              <div class="card-top-row">
-                <span class="badge badge-green mono">ACTIVE LAB · 2026.11 ~</span>
-                <span class="mono" style="font-size:12px; color:var(--green);">✓ 52 tests</span>
-              </div>
-              <h3 class="card-title-md">KRW Stablecoin Lab (KRWS)</h3>
-              <p class="card-desc" data-i18n="spot2_desc">
-                발행사 관점에서 원화 스테이블코인을 9단계로 나눠 구현 중입니다 (5단계 완료). 양측 KYC, 동결 후 7일 대기 소각에 이어 발행사 키 탈취에 대비한 일일 발행 한도 상수화와 감사인 전용 정지 해제까지 검증했습니다.
-              </p>
+        <!-- Flagship 2: Verify the Caller (KSDI 2026 Contest Top Excellence Award) -->
+        <article class="card card-interactive spotlight-main">
+          <div>
+            <div class="card-top-row">
+              <span class="badge badge-blue mono">CONTEST TOP AWARD · 최우수상</span>
+              <span class="mono" style="font-size:12px; color:var(--text-3);">KSDI 2026 공모전</span>
             </div>
-            <div>
-              <div class="bar-meta" style="font-size:12px; margin-bottom:6px;">
-                <span style="color:var(--text-3);" data-i18n="spot2_prog">진행률 · Stage 5 한도·긴급정지 완료</span>
-                <span class="mono">5 / 9</span>
-              </div>
-              <div class="bar-track" style="margin-bottom:14px;">
-                <div class="bar-fill" style="width:55.6%; background:var(--green);"></div>
-              </div>
-              <div class="card-top-row">
-                <span class="mono" style="font-size:11px; color:var(--text-3);">Solidity · Foundry · OpenZeppelin</span>
-                <a href="https://github.com/Andrewpark-hub/krw-stablecoin-lab" target="_blank" rel="noopener" class="link-arrow">Repo ↗</a>
-              </div>
-            </div>
-          </article>
+            <h3 class="card-title-md" style="font-size:21px; margin-top:14px;" data-i18n="spot_vtc_title">
+              Verify the Caller — 영지식 증명 기반 금융회사 직원 사칭 예방
+            </h3>
+            <p class="card-desc" data-i18n="spot_vtc_desc">
+              명함·영상통화까지 복제하는 투자사기를 막기 위해, 재직 명단은 각 금융사 내부에 두고 요약값(Merkle Root, 8,192명 기준 깊이 13)만 공동 체인에 하루 1회 게시하는 구조를 설계했습니다. 6자리 일회용 숫자와 Poseidon 영지식 증명, 발신 끝자리 대조로 사칭·릴레이 사기를 차단합니다.
+            </p>
+          </div>
 
-          <article class="card card-interactive spotlight-sub">
-            <div>
-              <div class="card-top-row">
-                <span class="badge badge-amber mono">SHIPPED PRODUCT</span>
-                <span class="mono" style="font-size:12px; color:var(--text-3);">2026.11 ~ Now</span>
-              </div>
-              <h3 class="card-title-md" data-i18n="spot3_title">과방 (Gwabang) — 전국 대학생 커뮤니티</h3>
-              <p class="card-desc" data-i18n="spot3_desc">
-                재학생 인증을 통과한 학생만 글을 쓸 수 있는 커뮤니티를 1인으로 기획·개발·마케팅하여 웹과 iOS 앱스토어에 동시 출시·운영하고 있습니다.
-              </p>
+          <div class="card-footer">
+            <div class="tag-list">
+              <span class="badge badge-green mono" data-i18n="spot_vtc_badge">확인 1건당 체인 기록 0건</span>
+              <span class="badge badge-outline mono">Poseidon · Merkle Tree</span>
             </div>
-            <div class="card-footer" style="justify-content:flex-start; gap:18px;">
-              <a href="https://gwabang.kr/" target="_blank" rel="noopener" class="link-arrow">gwabang.kr ↗</a>
-              <a href="https://apps.apple.com/kr/app/id6836349405" target="_blank" rel="noopener" class="link-arrow">App Store ↗</a>
+            <a href="#journey" class="link-arrow" data-i18n="spot_vtc_link">기획서 상세 ↓</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="spotlight-row-2">
+        <article class="card card-interactive spotlight-sub">
+          <div>
+            <div class="card-top-row">
+              <span class="badge badge-green mono">ACTIVE LAB · 2026.11 ~</span>
+              <span class="mono" style="font-size:12px; color:var(--green);">✓ 52 tests</span>
             </div>
-          </article>
-        </div>
+            <h3 class="card-title-md">KRW Stablecoin Lab (KRWS)</h3>
+            <p class="card-desc" data-i18n="spot2_desc">
+              발행사 관점에서 원화 스테이블코인을 9단계로 나눠 구현 중입니다 (5단계 완료). 양측 KYC, 동결 후 7일 대기 소각에 이어 발행사 키 탈취에 대비한 일일 발행 한도 상수화와 감사인 전용 정지 해제까지 검증했습니다.
+            </p>
+          </div>
+          <div>
+            <div class="bar-meta" style="font-size:12px; margin-bottom:6px;">
+              <span style="color:var(--text-3);" data-i18n="spot2_prog">진행률 · Stage 5 한도·긴급정지 완료</span>
+              <span class="mono">5 / 9</span>
+            </div>
+            <div class="bar-track" style="margin-bottom:14px;">
+              <div class="bar-fill" style="width:55.6%; background:var(--green);"></div>
+            </div>
+            <div class="card-top-row">
+              <span class="mono" style="font-size:11px; color:var(--text-3);">Solidity · Foundry · OpenZeppelin</span>
+              <a href="https://github.com/Andrewpark-hub/krw-stablecoin-lab" target="_blank" rel="noopener" class="link-arrow">Repo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-interactive spotlight-sub">
+          <div>
+            <div class="card-top-row">
+              <span class="badge badge-amber mono">SHIPPED PRODUCT</span>
+              <span class="mono" style="font-size:12px; color:var(--text-3);">2026.11 ~ Now</span>
+            </div>
+            <h3 class="card-title-md" data-i18n="spot3_title">과방 (Gwabang) — 전국 대학생 커뮤니티</h3>
+            <p class="card-desc" data-i18n="spot3_desc">
+              재학생 인증을 통과한 학생만 글을 쓸 수 있는 커뮤니티를 1인으로 기획·개발·마케팅하여 웹과 iOS 앱스토어에 동시 출시·운영하고 있습니다.
+            </p>
+          </div>
+          <div class="card-footer" style="justify-content:flex-start; gap:18px;">
+            <a href="https://gwabang.kr/" target="_blank" rel="noopener" class="link-arrow">gwabang.kr ↗</a>
+            <a href="https://apps.apple.com/kr/app/id6836349405" target="_blank" rel="noopener" class="link-arrow">App Store ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
