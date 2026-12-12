@@ -54,7 +54,7 @@ const I18N = {
     sec4_title: "경험과 직접 쓴 기획서",
     prop_title: "직접 쓴 기획서 (5)",
     sec5_title: "링크드인 학습 기록",
-    notes_all: "전체 29편 보기",
+    notes_all: "전체 30편 보기",
     footer_title: "이야기 나눠요",
     footer_desc: "블록체인, 토큰증권, 스테이블코인, 금융IT 이야기라면 언제든 환영합니다. 링크드인 메시지로 편하게 연락 주세요."
   },
@@ -109,7 +109,7 @@ const I18N = {
     sec4_title: "Journey & Technical Proposals",
     prop_title: "Proposals Written (5)",
     sec5_title: "Study Notes on LinkedIn",
-    notes_all: "View all 29 posts",
+    notes_all: "View all 30 posts",
     footer_title: "Let's talk",
     footer_desc: "Always open to discussing blockchain, tokenized securities, stablecoins, and financial IT. Reach out anytime via LinkedIn DM."
   }
