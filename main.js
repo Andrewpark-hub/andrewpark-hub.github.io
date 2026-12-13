@@ -34,8 +34,8 @@ const I18N = {
     spot_vtc_desc: "명함·영상통화까지 복제하는 투자사기를 막기 위해, 재직 명단은 각 금융사 내부에 두고 요약값(Merkle Root, 8,192명 기준 깊이 13)만 공동 체인에 하루 1회 게시하는 구조를 설계했습니다. 6자리 일회용 숫자와 Poseidon 영지식 증명, 발신 끝자리 대조로 사칭·릴레이 사기를 차단합니다.",
     spot_vtc_badge: "확인 1건당 체인 기록 0건",
     spot_vtc_link: "기획서 상세 ↓",
-    spot2_desc: "발행사 관점에서 원화 스테이블코인을 9단계로 나눠 구현 중입니다 (5단계 완료). 양측 KYC, 동결 후 7일 대기 소각에 이어 발행사 키 탈취에 대비한 일일 발행 한도 상수화와 감사인 전용 정지 해제까지 검증했습니다.",
-    spot2_prog: "진행률 · Stage 5 한도·긴급정지 완료",
+    spot2_desc: "발행사 관점에서 원화 스테이블코인을 9단계로 나눠 구현 중입니다 (6단계 완료). 양측 KYC, 동결 후 7일 대기 소각, 하루 발행 한도와 긴급 정지에 이어 발행사 키를 3명이 나눠 갖고 2명이 승인해야 움직이는 멀티시그까지 테스트로 확인했습니다.",
+    spot2_prog: "진행률 · Stage 6 멀티시그 완료",
     spot3_title: "과방 (Gwabang) — 전국 대학생 커뮤니티",
     spot3_desc: "재학생 인증을 통과한 학생만 글을 쓸 수 있는 커뮤니티를 1인으로 기획·개발·마케팅하여 웹과 iOS 앱스토어에 동시 출시·운영하고 있습니다.",
     sec2_title: "저장소마다 같은 4단계로 검증합니다",
@@ -89,8 +89,8 @@ const I18N = {
     spot_vtc_desc: "Keeps employee rosters inside each financial firm while posting only daily Merkle roots (depth 13, 8,192 staff) to a permissioned consortium chain. Uses 6-digit challenges, Poseidon ZK proofs, and caller-number suffix binding to stop spoofing and relay scams.",
     spot_vtc_badge: "0 On-chain Writes / Check",
     spot_vtc_link: "Proposal Specs ↓",
-    spot2_desc: "Building a KRW stablecoin from the issuer's side in 9 stages (Stage 5 complete). Covers two-sided KYC, 7-day freeze-before-burn, constant daily issue caps against key theft, and auditor-only unpause.",
-    spot2_prog: "Progress · Stage 5 Cap & Pause Complete",
+    spot2_desc: "Building a KRW stablecoin from the issuer's side in 9 stages (Stage 6 complete). Covers two-sided KYC, 7-day freeze-before-burn, a daily issue cap with emergency pause, and a 2-of-3 multisig issuer so one stolen key is not enough.",
+    spot2_prog: "Progress · Stage 6 Multisig Complete",
     spot3_title: "Gwabang — Verified University Community",
     spot3_desc: "Solo-founded nationwide university community gated by student verification. Handled product, engineering, and launch across Web and iOS App Store.",
     sec2_title: "Every repo follows the same four steps",
@@ -117,59 +117,59 @@ const I18N = {
 
 const CASES = {
   krws: {
-    repo: "krw-stablecoin-lab · 52 tests",
+    repo: "krw-stablecoin-lab · 69 tests",
     steps: [
       {
         badge: "STEP 01 · RULE", badgeClass: "badge-blue",
-        title_ko: "규칙: 발행사 키가 탈취되어도 하루 발행 한도(1억 원)를 넘길 수 없다",
-        title_en: "Rule: Even a compromised issuer key cannot mint over 100M KRW/day",
-        body_ko: "5단계에서 발행사 개인키 유출 사고 시 피해 규모를 묶기 위해 일일 발행 한도(1억 원)와 긴급 정지(Circuit Breaker) 규칙을 도입했습니다.",
-        body_en: "In Stage 5, introduced a 100M KRW daily issuance cap and emergency pause to bound blast radius if the issuer key is stolen.",
-        file: "05_LimitPause.md", status: "STAGE 5 RULE", statusClass: "badge-blue",
-        code: `// Stage 5 Blast-Radius Containment
-// 1. Daily issuance <= 100,000,000 KRWS (even with valid reserve)
-// 2. Issuer or Auditor can pause(); only Auditor can unpause()`
+        title_ko: "규칙: 발행사 키 하나를 훔쳐서는 발행도 동결도 못 한다",
+        title_en: "Rule: One stolen issuer key cannot mint or freeze anything",
+        body_ko: "5단계까지 발행사는 지갑 하나였습니다. 6단계에서는 발행사 키를 대표, 준법감시인, 리스크 담당 세 명이 나눠 갖고, 2명이 승인해야 발행, KYC, 동결, 소각이 실행되게 했습니다.",
+        body_en: "Until Stage 5 the issuer was a single wallet. In Stage 6 the issuer key is split across three people (CEO, compliance, risk) and minting, KYC, freezing and burning need two approvals.",
+        file: "06_MultiSig.md", status: "STAGE 6 RULE", statusClass: "badge-blue",
+        code: `// Stage 6: issuer = KRWSMultiSig (2 of 3)
+// 1. propose() -> approve() -> execute()
+// 2. A signer wallet calling KRWS directly is not the owner`
       },
       {
         badge: "STEP 02 · NAIVE CODE", badgeClass: "badge-neutral",
-        title_ko: "초기 구현: 발행사가 setDailyLimit()으로 한도를 조정 가능하게 작성",
-        title_en: "Initial Version: Let issuer update cap via setDailyLimit()",
-        body_ko: "나중에 한도를 유연하게 바꿀 생각으로 NaiveLimitKRWS에 발행사 전용 setDailyLimit 함수를 두었습니다.",
-        body_en: "Added an onlyOwner setDailyLimit() setter in NaiveLimitKRWS for operational flexibility.",
-        file: "test/naive/NaiveLimitKRWS.sol", status: "VULNERABLE", statusClass: "badge-amber",
-        code: `function setDailyLimit(uint256 newLimit) external onlyOwner {
-    dailyIssueLimit = newLimit;
+        title_ko: "처음 버전: 승인 수만 숫자로 셌다",
+        title_en: "First Version: Only counted the number of approvals",
+        body_ko: "NaiveMultiSig는 서명자인지만 확인하고 approvals를 1 올렸습니다. 누가 승인했는지는 적지 않았습니다.",
+        body_en: "NaiveMultiSig only checked that the caller was a signer and added 1 to approvals. It never recorded who approved.",
+        file: "test/naive/NaiveMultiSig.sol", status: "VULNERABLE", statusClass: "badge-amber",
+        code: `function approve(uint256 id) external {
+    require(isSigner[msg.sender], "NOT_SIGNER");
+    proposals[id].approvals++;
 }
-// If the issuer key is stolen, the thief IS onlyOwner!`
+// The same signer can call this twice!`
       },
       {
         badge: "STEP 03 · EXPLOIT", badgeClass: "badge-red",
-        title_ko: "깨뜨려 보기: 키 탈취범이 한도부터 10억으로 올린 뒤 전액 발행",
-        title_en: "Break It: Key thief raises limit first, then mints 1B KRWS",
-        body_ko: "한도는 발행사 키가 털렸을 때를 대비한 장치인데, 키를 훔친 공격자가 setDailyLimit으로 한도를 먼저 높이고 10억 원을 한 번에 찍는 시나리오를 재현했습니다.",
-        body_en: "Reproduced how an attacker with the stolen issuer key simply calls setDailyLimit(1B) before minting the entire reserve.",
-        file: "test/05_LimitPause.t.sol", status: "test_Exploit_ PASS", statusClass: "badge-red",
-        code: `function test_Exploit_ThiefRaisesLimit() public {
-    vm.startPrank(stolenIssuerKey);
-    naive.setDailyLimit(1_000_000_000);
-    naive.issue(attacker, 1_000_000_000);
-    vm.stopPrank();
-    assertEq(naive.balanceOf(attacker), 1_000_000_000);
+        title_ko: "깨뜨려 보기: 대표 키 하나로 두 번 승인해서 1억 원 발행",
+        title_en: "Break It: One key approves twice and mints 100M KRWS",
+        body_ko: "대표 키를 훔친 사람 혼자 제안을 올리고 approve를 두 번 불러 \"2명 승인\"을 만들었고, 하루 한도 1억 원을 다 찍었습니다.",
+        body_en: "A thief holding only the CEO key proposed, approved twice to reach \"2 approvals\", and minted the full 100M daily cap alone.",
+        file: "test/06_MultiSig.t.sol", status: "test_Exploit_ PASS", statusClass: "badge-red",
+        code: `function test_Exploit_OneKeyApprovesTwice() public {
+    vm.startPrank(ceo);
+    uint256 id = naive.propose(address(k), issueCall);
+    naive.approve(id);
+    naive.approve(id);
+    naive.execute(id);
+    assertEq(k.balanceOf(ceo), 100_000_000);
 }`
       },
       {
         badge: "STEP 04 · FIX & LIMIT", badgeClass: "badge-green",
-        title_ko: "수정 및 한계: 상수(constant) 한도 + 감사인 전용 해제, 자정 경계 한계 기록",
-        title_en: "Fix & Limits: Constant cap + auditor-only unpause + midnight boundary test",
-        body_ko: "한도를 constant로 고정하고 unpause 권한을 감사인으로만 분리했습니다. 다만 UTC 자정 직전·직후 2초 사이에 2억 원이 발행되는 경계 한계를 test_Limit_TwiceAroundMidnight로 남겼습니다.",
-        body_en: "Hardcoded DAILY_ISSUE_LIMIT as a constant and restricted unpause() to auditor, while documenting the 2x UTC midnight boundary in test_Limit_.",
-        file: "src/KRWS.sol", status: "52/52 TESTS PASS", statusClass: "badge-green",
-        code: `uint256 public constant DAILY_ISSUE_LIMIT = 100_000_000;
-
-function unpause() external {
-    if (msg.sender != auditor) revert ONLY_AUDITOR();
-    paused = false;
-} // + test_Limit_TwiceAroundMidnight & test_Limit_AuditorCanHaltForever`
+        title_ko: "수정과 한계: 승인한 사람을 기록, 두 명이 짜면 여전히 가능",
+        title_en: "Fix & Limits: Record who approved, two colluding signers still win",
+        body_ko: "approved[제안][서명자]를 남겨 같은 사람의 두 번째 승인을 ALREADY_APPROVED로 막았습니다. 5단계에서 남긴 감사인이 정지를 안 푸는 문제도 3일 뒤 멀티시그가 풀 수 있게 고쳤습니다. 서명자 두 명이 짜는 경우와 만료 없는 제안은 test_Limit_로 남겼습니다.",
+        body_en: "Stored approved[proposal][signer] so a second approval from the same person reverts with ALREADY_APPROVED. Also let the multisig unpause after 3 days if the auditor never does. Two colluding signers and proposals with no expiry are kept as test_Limit_ cases.",
+        file: "src/KRWSMultiSig.sol", status: "69/69 TESTS PASS", statusClass: "badge-green",
+        code: `require(!approved[id][msg.sender], "ALREADY_APPROVED");
+approved[id][msg.sender] = true;
+p.approvals++;
+// + test_Limit_TwoSignersCanCollude & test_Limit_OldProposalStillExecutes`
       }
     ]
   },
@@ -301,13 +301,13 @@ const REPOS = [
   {
     id: "krws", category: "topic", domain: "STABLECOIN", date: "2026.11 ~",
     title: "KRW Stablecoin Lab (KRWS)",
-    summary_ko: "원화 스테이블코인을 발행사 입장에서 9단계로 나눠 구현 중 (현재 5단계 일일 발행 한도·긴급 정지 완료).",
-    summary_en: "Implementing a KRW stablecoin from the issuer's side in 9 stages (Stage 5 daily issuance cap & emergency pause complete).",
-    exploit_ko: "미인증 주소 2차 전송(3단계), 비동결 지갑 즉시 소각(4단계), 키 탈취범의 발행 한도 상향(5단계) 취약점 등을 단계별로 재현.",
-    exploit_en: "Reproduced unverified secondary transfers (S3), unfrozen burn (S4), and stolen-key cap escalation (S5).",
-    fix_ko: "_update 양측 KYC·동결 검사, 7일 대기 후 소각, 상수 한도(1억) 및 감사인 전용 unpause 분리.",
-    fix_en: "Enforced _update KYC/freeze hooks, 7-day burn timelock, constant 100M cap, and auditor-only unpause.",
-    tech: ["Solidity", "Foundry", "OpenZeppelin"], tests: "✓ 52 tests",
+    summary_ko: "원화 스테이블코인을 발행사 입장에서 9단계로 나눠 구현 중 (현재 6단계 발행사 멀티시그 완료).",
+    summary_en: "Implementing a KRW stablecoin from the issuer's side in 9 stages (Stage 6 multisig issuer complete).",
+    exploit_ko: "미인증 주소 2차 전송(3단계), 비동결 지갑 즉시 소각(4단계), 키 탈취범의 발행 한도 상향(5단계), 한 사람이 두 번 승인하는 멀티시그(6단계) 취약점 등을 단계별로 재현.",
+    exploit_en: "Reproduced unverified secondary transfers (S3), unfrozen burn (S4), stolen-key cap escalation (S5), and double approval by one signer (S6).",
+    fix_ko: "_update 양측 KYC·동결 검사, 7일 대기 후 소각, 상수 한도(1억) 및 감사인 전용 unpause 분리, 승인자 기록하는 3명 중 2명 멀티시그.",
+    fix_en: "Enforced _update KYC/freeze hooks, 7-day burn timelock, constant 100M cap, auditor-only unpause, and a 2-of-3 multisig that records each approver.",
+    tech: ["Solidity", "Foundry", "OpenZeppelin"], tests: "✓ 69 tests",
     url: "https://github.com/Andrewpark-hub/krw-stablecoin-lab"
   },
   {
