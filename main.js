@@ -50,7 +50,7 @@ const I18N = {
     f_all: "전체 (11)",
     f_topic: "직접 주제 (7)",
     f_meetup: "밋업데이 실습 (4)",
-    repo_disclaimer: "* GitHub 공개 저장소 15개 중 핵심 실습 11개를 모았습니다(나머지 4개는 앱체인 실험, 시연, 프로필용). 2026.12.16 실행 기준 테스트 총 209개(Foundry 174 + JUnit 35)이며, 규칙 추출, 반례 설계, 검사 삭제 역검증과 한계 판단은 직접 수행하고 초안 작성에 Claude를 협업했습니다.",
+    repo_disclaimer: "* GitHub 공개 저장소 15개 중 핵심 실습 11개를 모았습니다(나머지 4개는 앱체인 실험, 시연, 프로필용). 2026.12.16 실행 기준 테스트 총 210개(Foundry 174 + JUnit 36)이며, 규칙 추출, 반례 설계, 검사 삭제 역검증과 한계 판단은 직접 수행하고 초안 작성에 Claude를 협업했습니다.",
     sec4_title: "경험과 직접 쓴 기획서",
     prop_title: "직접 쓴 기획서 (5)",
     sec5_title: "링크드인 학습 기록",
@@ -105,7 +105,7 @@ const I18N = {
     f_all: "All (11)",
     f_topic: "My Topics (7)",
     f_meetup: "Meetup Labs (4)",
-    repo_disclaimer: "* 11 core lab repos out of 15 public repos (others are appchain experiments, demos, and profile). 209 passing tests (Foundry 174 + JUnit 35) verified on 2026-12-16; rule extraction, exploits, mutation checks, and limits were done directly with Claude assisting initial drafts.",
+    repo_disclaimer: "* 11 core lab repos out of 15 public repos (others are appchain experiments, demos, and profile). 210 passing tests (Foundry 174 + JUnit 36) verified on 2026-12-16; rule extraction, exploits, mutation checks, and limits were done directly with Claude assisting initial drafts.",
     sec4_title: "Journey & Technical Proposals",
     prop_title: "Proposals Written (5)",
     sec5_title: "Study Notes on LinkedIn",
@@ -295,7 +295,7 @@ const REPOS = [
     exploit_en: "Without the account lock, ten 100,000 KRW buys all pass on a 500,000 KRW account. The first test used one stock, so the stock lock hid the missing account lock.",
     fix_ko: "계좌 행 FOR UPDATE 잠금, 체결 때는 돈과 주식을 묶어 두고 결제일에 이동. Redis 현재가·중복 주문키, OutboxEvent 저장 및 미발행 행 재전송(publishPending)으로 Kafka 체결 통보 유실 방지.",
     fix_en: "Row lock on the account, hold cash and shares until T+2 settlement, Redis for price and idempotency keys, and transactional OutboxEvent with crash-recovery republishing to Kafka.",
-    tech: ["Java", "Spring Boot", "PostgreSQL", "Redis", "Kafka"], tests: "✓ 25 tests",
+    tech: ["Java", "Spring Boot", "PostgreSQL", "Redis", "Kafka"], tests: "✓ 26 tests",
     url: "https://github.com/Andrewpark-hub/stock-order-settlement-lab"
   },
   {
