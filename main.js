@@ -34,8 +34,8 @@ const I18N = {
     spot_vtc_desc: "명함과 영상통화까지 복제하는 투자사기를 막기 위해, 재직 명단은 각 금융사 내부에 두고 요약값(Merkle Root)만 공동 체인에 하루 1회 게시하는 구조를 설계했습니다. 팀장으로서 서비스 기획, Circom 회로와 검증 컨트랙트 설계, 8,192명부터 104만 명까지 증명 시간(412~467ms) 측정, 발표자료 작성과 발표를 담당했습니다.",
     spot_vtc_badge: "확인 1건당 체인 기록 0건",
     spot_vtc_link: "기획서 상세 ↓",
-    spot2_desc: "발행사 관점에서 원화 스테이블코인을 9단계로 나눠 구현 중입니다 (6단계 완료). 양측 KYC, 동결 후 7일 대기 소각, 하루 발행 한도와 긴급 정지에 이어 발행사 키를 3명이 나눠 갖고 2명이 승인해야 움직이는 멀티시그까지 테스트로 확인했습니다.",
-    spot2_prog: "진행률 · Stage 6 멀티시그 완료",
+    spot2_desc: "발행사 관점에서 원화 스테이블코인을 9단계로 나눠 구현 중입니다 (7단계 완료). 양측 KYC, 동결 후 7일 대기 소각, 하루 발행 한도와 긴급 정지, 3명 중 2명이 승인하는 멀티시그까지 테스트로 확인했고, 준비금과 발행량을 보여 주는 웹 화면을 만들어 Sepolia 에 배포했습니다.",
+    spot2_prog: "진행률 · Stage 7 웹 화면과 Sepolia 배포 완료",
     spot3_title: "과방 (Gwabang) — 전국 대학생 커뮤니티",
     spot3_desc: "재학생 인증을 통과한 학생만 글을 쓸 수 있는 커뮤니티를 1인으로 기획·개발·마케팅해 웹과 iOS 앱스토어에 출시·운영 중입니다. 2026.11.23부터 12.15까지 누적 방문 1,297회, 인증 재학생 25명이며 정기 운영 점검을 자동화해 대기 인증·미처리 신고 0건을 유지하고 있습니다.",
     sec2_title: "저장소마다 같은 4단계로 검증합니다",
@@ -50,7 +50,7 @@ const I18N = {
     f_all: "전체 (11)",
     f_topic: "직접 주제 (7)",
     f_meetup: "밋업데이 실습 (4)",
-    repo_disclaimer: "* GitHub 공개 저장소 15개 중 핵심 실습 11개를 모았습니다(나머지 4개는 앱체인 실험, 시연, 프로필용). 2026.12.16 실행 기준 테스트 총 211개(Foundry 174 + JUnit 37)이며, 규칙 추출, 반례 설계, 검사 삭제 역검증과 한계 판단은 직접 수행하고 초안 작성에 Claude를 협업했습니다.",
+    repo_disclaimer: "* GitHub 공개 저장소 15개 중 핵심 실습 11개를 모았습니다(나머지 4개는 앱체인 실험, 시연, 프로필용). 2026.12.19 실행 기준 테스트 총 218개(Foundry 181 + JUnit 37)이며, 규칙 추출, 반례 설계, 검사 삭제 역검증과 한계 판단은 직접 수행하고 초안 작성에 Claude를 협업했습니다.",
     sec4_title: "경험과 직접 쓴 기획서",
     prop_title: "직접 쓴 기획서 (5)",
     sec5_title: "링크드인 학습 기록",
@@ -89,8 +89,8 @@ const I18N = {
     spot_vtc_desc: "Keeps employee rosters inside each financial firm while posting only daily Merkle roots to a permissioned consortium chain. As team lead, handled service design, Circom circuit and verifier architecture, proving-time benchmarks from 8,192 to 1.04M staff (412–467ms), and final presentation.",
     spot_vtc_badge: "0 On-chain Writes / Check",
     spot_vtc_link: "Proposal Specs ↓",
-    spot2_desc: "Building a KRW stablecoin from the issuer's side in 9 stages (Stage 6 complete). Covers two-sided KYC, 7-day freeze-before-burn, a daily issue cap with emergency pause, and a 2-of-3 multisig issuer so one stolen key is not enough.",
-    spot2_prog: "Progress · Stage 6 Multisig Complete",
+    spot2_desc: "Building a KRW stablecoin from the issuer's side in 9 stages (Stage 7 complete). Covers two-sided KYC, 7-day freeze-before-burn, a daily issue cap with emergency pause, a 2-of-3 multisig issuer, and a web dashboard for reserves and supply deployed on Sepolia.",
+    spot2_prog: "Progress · Stage 7 Dashboard and Sepolia Complete",
     spot3_title: "Gwabang — Verified University Community",
     spot3_desc: "Solo-founded nationwide university community gated by student verification across Web and iOS App Store. From Nov 23 to Dec 15, 2026: 1,297 visits, 25 verified students, with automated ops monitoring keeping pending verifications and reports at 0.",
     sec2_title: "Every repo follows the same four steps",
@@ -105,7 +105,7 @@ const I18N = {
     f_all: "All (11)",
     f_topic: "My Topics (7)",
     f_meetup: "Meetup Labs (4)",
-    repo_disclaimer: "* 11 core lab repos out of 15 public repos (others are appchain experiments, demos, and profile). 211 passing tests (Foundry 174 + JUnit 37) verified on 2026-12-16; rule extraction, exploits, mutation checks, and limits were done directly with Claude assisting initial drafts.",
+    repo_disclaimer: "* 11 core lab repos out of 15 public repos (others are appchain experiments, demos, and profile). 218 passing tests (Foundry 181 + JUnit 37) verified on 2026-12-19; rule extraction, exploits, mutation checks, and limits were done directly with Claude assisting initial drafts.",
     sec4_title: "Journey & Technical Proposals",
     prop_title: "Proposals Written (5)",
     sec5_title: "Study Notes on LinkedIn",
@@ -117,7 +117,7 @@ const I18N = {
 
 const CASES = {
   krws: {
-    repo: "krw-stablecoin-lab · 69 tests",
+    repo: "krw-stablecoin-lab · 76 tests",
     steps: [
       {
         badge: "STEP 01 · RULE", badgeClass: "badge-blue",
@@ -165,7 +165,7 @@ const CASES = {
         title_en: "Fix & Limits: Record who approved, two colluding signers still win",
         body_ko: "approved[제안][서명자]를 남겨 같은 사람의 두 번째 승인을 ALREADY_APPROVED로 막았습니다. 5단계에서 남긴 감사인이 정지를 안 푸는 문제도 3일 뒤 멀티시그가 풀 수 있게 고쳤습니다. 서명자 두 명이 짜는 경우와 만료 없는 제안은 test_Limit_로 남겼습니다.",
         body_en: "Stored approved[proposal][signer] so a second approval from the same person reverts with ALREADY_APPROVED. Also let the multisig unpause after 3 days if the auditor never does. Two colluding signers and proposals with no expiry are kept as test_Limit_ cases.",
-        file: "src/KRWSMultiSig.sol", status: "69/69 TESTS PASS", statusClass: "badge-green",
+        file: "src/KRWSMultiSig.sol", status: "76/76 TESTS PASS", statusClass: "badge-green",
         code: `require(!approved[id][msg.sender], "ALREADY_APPROVED");
 approved[id][msg.sender] = true;
 p.approvals++;
@@ -301,13 +301,13 @@ const REPOS = [
   {
     id: "krws", category: "topic", domain: "STABLECOIN", date: "2026.11 ~",
     title: "KRW Stablecoin Lab (KRWS)",
-    summary_ko: "원화 스테이블코인을 발행사 입장에서 9단계로 나눠 구현 중 (현재 6단계 발행사 멀티시그 완료).",
-    summary_en: "Implementing a KRW stablecoin from the issuer's side in 9 stages (Stage 6 multisig issuer complete).",
+    summary_ko: "원화 스테이블코인을 발행사 입장에서 9단계로 나눠 구현 중 (현재 7단계 웹 화면과 Sepolia 배포 완료).",
+    summary_en: "Implementing a KRW stablecoin from the issuer's side in 9 stages (Stage 7 web dashboard and Sepolia deployment complete).",
     exploit_ko: "미인증 주소 2차 전송(3단계), 비동결 지갑 즉시 소각(4단계), 키 탈취범의 발행 한도 상향(5단계), 한 사람이 두 번 승인하는 멀티시그(6단계) 취약점 등을 단계별로 재현.",
     exploit_en: "Reproduced unverified secondary transfers (S3), unfrozen burn (S4), stolen-key cap escalation (S5), and double approval by one signer (S6).",
     fix_ko: "_update 양측 KYC·동결 검사, 7일 대기 후 소각, 상수 한도(1억) 및 감사인 전용 unpause 분리, 승인자 기록하는 3명 중 2명 멀티시그.",
     fix_en: "Enforced _update KYC/freeze hooks, 7-day burn timelock, constant 100M cap, auditor-only unpause, and a 2-of-3 multisig that records each approver.",
-    tech: ["Solidity", "Foundry", "OpenZeppelin"], tests: "✓ 69 tests",
+    tech: ["Solidity", "Foundry", "OpenZeppelin"], tests: "✓ 76 tests",
     url: "https://github.com/Andrewpark-hub/krw-stablecoin-lab"
   },
   {
