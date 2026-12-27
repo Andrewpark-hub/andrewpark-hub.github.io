@@ -67,7 +67,7 @@ const I18N = {
     nav_contact: "Contact",
     hero_status: "Nov – Dec 2026 · iM Bank AI Trendsetter Program",
     hero_headline: "Translating financial rules into contracts,<br>and proving where they break.",
-    hero_bio: "I'm <strong>Jungun Park</strong>, an aspiring Blockchain &amp; Financial IT Backend / Smart Contract Developer (secondary: requirements &amp; product planning; 3rd-year CS student &amp; Fintech Lab researcher at Soonchunhyang Univ.). Awarded the <strong>Excellent Paper Award (1st Author)</strong> and <strong>Idea Contest Top Excellence Award</strong> at KSDI 2026 Fall.",
+    hero_bio: "I'm <strong>Jungun (Andrew) Park</strong>, an aspiring Blockchain &amp; Financial IT Backend / Smart Contract Developer (secondary: requirements &amp; product planning; 3rd-year CS student &amp; Fintech Lab researcher at Soonchunhyang Univ.). Awarded the <strong>Excellent Paper Award (1st Author)</strong> and <strong>Idea Contest Top Excellence Award</strong> at KSDI 2026 Fall.",
     cta_repos: "Explore 11 Repos",
     cta_method: "4-Step Protocol",
     meta_focus_k: "Focus",
@@ -608,7 +608,7 @@ function renderProposals() {
 function renderNotes() {
   document.getElementById("notesList").innerHTML = NOTES.map(
     (n) => `
-    <a href="https://www.linkedin.com/in/%EC%A0%95%EC%96%B8-%EB%B0%95-975ab1323/recent-activity/all/" target="_blank" rel="noopener" class="note-row">
+    <a href="https://www.linkedin.com/in/jungun-park-975ab1323/recent-activity/all/" target="_blank" rel="noopener" class="note-row">
       <div class="note-left">
         <span class="note-date">2026.${n.date}</span>
         <span class="note-title">${lang === "ko" ? n.ko : n.en}</span>

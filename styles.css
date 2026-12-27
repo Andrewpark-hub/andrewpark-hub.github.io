@@ -539,9 +539,21 @@ button {
   color: var(--text);
 }
 
+.profile-name-en {
+  display: block;
+  white-space: nowrap;
+}
+
 .profile-affil {
   font-size: 13px;
   color: var(--text-3);
+}
+
+/* 좁은 화면에서는 이름이 길어서 배지를 아래 줄로 내림 */
+@media (max-width: 640px) {
+  .profile-head {
+    flex-wrap: wrap;
+  }
 }
 
 .meta-list {
