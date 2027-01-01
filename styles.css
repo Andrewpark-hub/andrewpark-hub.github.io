@@ -420,26 +420,6 @@ button {
   }
 }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 500;
-  background-color: var(--blue-soft);
-  color: var(--blue-text);
-  margin-bottom: 24px;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: var(--blue);
-}
-
 .hero-title {
   margin: 0 0 22px;
   font-size: 34px;
